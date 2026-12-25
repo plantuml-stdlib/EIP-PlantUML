@@ -41,127 +41,103 @@ Send(msg, channel2)
 ## Supported Pattern 
 The following pattern are currently supported:
 
-### 
+### Message Construction
 
-| Category | Pattern | Macro | Image | Image URL |
-| -------- | ------- | ----- | ----- | --------- |
-| Message Construction | Message | `Message(alias [,label])` | ![](/sprites/message.png) | | 
-| Message Construction | Command Message | `CommandMessage(alias [,label])` | | | 
-| Message Construction | Document Message | `DocumentMessage(alias [,label])`| | | 
-| Message Construction | Event Message | `EventMessage(alias [,label])` | | | 
-| Message Construction | Request-Reply | `RequestReply(alias [,label])` | | | 
-| Message Construction | Return Address | `ReturnAddress(alias [,label])` | | | 
-| Message Construction | Correlation Identifer | `CorrelationIdentifier(alias [,label])`| | | 
-| Message Construction | Message Sequence | `MessageSequence(alias [,label])`| | | 
-| Message Construction | Message Expiration | `MessageExpiration(alias [,label])`| | | 
-| Message Construction | Format Indicator | NA | | | 
-| Message Routing | Pipes and Filters | `Pipe(from, to)` ||||
-| Message Routing | Pipes and Filters | `Filter(alias [,label])` | | | |
-| Message Routing | Message Router | `MessageRouter(alias [,label])` | | | |
-| Message Routing | Content-Based Router | `ContentBasedRouter(alias [,label])` | | | |
-| Message Routing | Message Filter | `MessageFilter(alias [,label])` | | | |
-| Message Routing | Dynamic Router | `DynamicRouter(alias [,label], dynamicrulebase)` | | | |
-| Message Routing | Recipient List | `RecipientList(alias [,label])` | | | |
-| Message Routing | Splitter | `Splitter(alias [,label])` | | | |
-| Message Routing | Aggregator | `Aggregator(alias [,label])` | | | |
-| Message Routing | Resequencer | `Resequencer(alias [,label])` | | | |
-| Message Routing | Composed Message Processor | `ComposedMessageProcessor(alias [,label])` | | | |
-| Message Routing | Scatter-Gather | TBD | | | |
-| Message Routing | Routing Slip | `RoutingSlip(alias [,label])` | | | |
-| Message Routing | Process Manager | `ProcessManager(alias [,label])` | | | |
-| Message Routing | Message Broker | `MessageBroker(alias [,label])` | | | |
+| Pattern | Macro | Image |
+| ------- | ----- | ----- |
+| Message | `Message(alias [,label])` | ![Message](sprites/message.png) |
+| Command Message | `CommandMessage(alias [,label])` | ![Command Message](sprites/command_message.png) |
+| Document Message | `DocumentMessage(alias [,label])` | ![Document Message](sprites/document_message.png) |
+| Event Message | `EventMessage(alias [,label])` | ![Event Message](sprites/event_message.png) |
+| Request-Reply | `RequestReply(alias [,label])` | ![Request-Reply](sprites/request_reply.png) |
+| Return Address | `ReturnAddress(alias [,label])` | ![Return Address](sprites/return_address.png) |
+| Correlation Identifier | `CorrelationIdentifier(alias [,label])` | ![Correlation Identifier](sprites/correlation_identifier.png) |
+| Message Sequence | `MessageSequence(alias [,label])` | ![Message Sequence](sprites/message_sequence.png) |
+| Message Expiration | `MessageExpiration(alias [,label])` | ![Message Expiration](sprites/message_expiration.png) |
+| Format Indicator | NA | – |
+
+### Message Routing
+
+| Pattern | Macro | Image |
+| ------- | ----- | ----- |
+| Pipes and Filters | `Pipe(from, to)` | – |
+| Pipes and Filters | `Filter(alias [,label])` | – |
+| Message Router | `MessageRouter(alias [,label])` | ![Message Router](sprites/message_router.png) |
+| Content-Based Router | `ContentBasedRouter(alias [,label])` | ![Content-Based Router](sprites/content_based_router.png) |
+| Message Filter | `MessageFilter(alias [,label])` | ![Message Filter](sprites/message_filter.png) |
+| Dynamic Router | `DynamicRouter(alias [,label], dynamicrulebase)` | ![Dynamic Router](sprites/message_router.png) |
+| Recipient List | `RecipientList(alias [,label])` | ![Recipient List](sprites/recipient_list.png) |
+| Splitter | `Splitter(alias [,label])` | ![Splitter](sprites/splitter.png) |
+| Aggregator | `Aggregator(alias [,label])` | ![Aggregator](sprites/aggregator.png) |
+| Resequencer | `Resequencer(alias [,label])` | ![Resequencer](sprites/resequencer.png) |
+| Composed Message Processor | `ComposedMessageProcessor(alias [,label])` | ![Composed Message Processor](sprites/composed_message_processor.png) |
+| Scatter-Gather | TBD | – |
+| Routing Slip | `RoutingSlip(alias [,label])` | ![Routing Slip](sprites/routing_slip.png) |
+| Process Manager | `ProcessManager(alias [,label])` | ![Process Manager](sprites/process_manager.png) |
+| Message Broker | `MessageBroker(alias [,label])` | – |
 
 ### Message Transformation
 
-* Message Translator
-    * `MessageTranslator(alias [,label])`
-* Envelope Wrapper
-    * `Wrapper(alias [,label])`    
-    * `Unwrapper(alias [,label])`
-* Data Enricher (also Content Enricher)
-    * `DataEnricher(alias [,label], datasource)`
-* Content Filter
-    * `ContentFilter(alias [,label])`
-* Claim Check
-    * `Item(alias) <<$claim_check>>`
-    * `Item(alias, "<$claim_check>")`
-    * `Item(alias, "label <$claim_check>")`
-* Normalizer
-    * `Normalizer(alias [,label])`
-* Canonical Data Model
-    * TBD
+| Pattern | Macro | Image |
+| ------- | ----- | ----- |
+| Message Translator | `MessageTranslator(alias [,label])` | ![Message Translator](sprites/message_translator.png) |
+| Envelope Wrapper | `Wrapper(alias [,label])` | ![Envelope Wrapper](sprites/wrapper.png) |
+| Envelope Wrapper | `Unwrapper(alias [,label])` | ![Envelope Wrapper](sprites/unwrapper.png) |
+| Data Enricher (also Content Enricher) | `DataEnricher(alias [,label], datasource)` | ![Data Enricher (also Content Enricher)](sprites/data_enricher.png) |
+| Content Filter | `ContentFilter(alias [,label])` | ![Content Filter](sprites/content_filter.png) |
+| Claim Check | `Item(alias) <<$claim_check>>` | ![Claim Check](sprites/claim_check.png) |
+| Claim Check | `Item(alias, "<$claim_check>")` | ![Claim Check](sprites/claim_check.png) |
+| Claim Check | `Item(alias, "label <$claim_check>")` | ![Claim Check](sprites/claim_check.png) |
+| Normalizer | `Normalizer(alias [,label])` | ![Normalizer](sprites/normalizer.png) |
+| Canonical Data Model | TBD | – |
 
 ### Messaging Endpoints
 
-* Message Endpoint
-    * `MessageEndpoint(alias [,label])`
-* Messaging Gateway
-    * `MessagingGateway(alias [,label])`
-* Messaging Mapper
-    * `MessagingMapper(alias [,label])`
-* Transactional Client
-    * `TransactionalProducer(alias [,label])`
-    * `TransactionalConsumer(alias [,label])`
-* Polling Consumer
-    * `PollingConsumer(alias [,label])`
-* Event-Driven Consumer
-    * `EventDrivenConsumer(alias [,label])`
-* Competing Consumers
-    * TBD
-* Message Dispatcher
-    * `MessageDispatcher(alias [,label])`
-* Selective Consumer (Message Selector)
-    * `SelectiveConsumer(alias [,label])`
-* Durable Subscription
-    * `DurableSubscriber(alias [,label])`
-    * `NonDurableSubscriber(alias [,label])`
-* Idempotent Receiver 
-    * TBD
-* Service Activator
-    * `ServiceActivator(alias [,label])`
+| Pattern | Macro | Image |
+| ------- | ----- | ----- |
+| Message Endpoint | `MessageEndpoint(alias [,label])` | ![Message Endpoint](sprites/message_endpoint.png) |
+| Messaging Gateway | `MessagingGateway(alias [,label])` | ![Messaging Gateway](sprites/messaging_gateway.png) |
+| Messaging Mapper | `MessagingMapper(alias [,label])` | ![Messaging Mapper](sprites/messaging_mapper.png) |
+| Transactional Client | `TransactionalProducer(alias [,label])` | ![Transactional Client](sprites/transactional_producer.png) |
+| Transactional Client | `TransactionalConsumer(alias [,label])` | ![Transactional Client](sprites/transactional_consumer.png) |
+| Polling Consumer | `PollingConsumer(alias [,label])` | ![Polling Consumer](sprites/polling_consumer.png) |
+| Event-Driven Consumer | `EventDrivenConsumer(alias [,label])` | ![Event-Driven Consumer](sprites/eventdriven_consumer.png) |
+| Competing Consumers | TBD | – |
+| Message Dispatcher | `MessageDispatcher(alias [,label])` | ![Message Dispatcher](sprites/message_dispatcher.png) |
+| Selective Consumer (Message Selector) | `SelectiveConsumer(alias [,label])` | ![Selective Consumer (Message Selector)](sprites/selective_consumer.png) |
+| Durable Subscription | `DurableSubscriber(alias [,label])` | ![Durable Subscription](sprites/durable_subscriber.png) |
+| Durable Subscription | `NonDurableSubscriber(alias [,label])` | ![Durable Subscription](sprites/nondurable_subscriber.png) |
+| Idempotent Receiver | TBD | – |
+| Service Activator | `ServiceActivator(alias [,label])` | ![Service Activator](sprites/service_activator.png) |
 
 ### Messaging Channels
 
- * Messaging Channel
-    * `MsgChannel(alias [,label])`
-* Point-to-Point Channel
-    * `P2PChannel(alias [,label] )`
-* Publish-Subscribe Channel
-    * `PubSubChannel(alias [,label])`
- * Datatype Channel
-    * `DatatypeChannel(alias [,label])`
-* Invalid Message Channel
-    * `InvalidMsgChannel(alias [,label])`
-* Dead Letter Channel
-    * `DeadLetterChannel(alias [,label])`
-* Quaranteed Deliver
-    * TBD
-* Channel Adapter
-    * `ChannelAdapterLeft(alias [,label])`
-    * `ChannelAdapterRight(alias [,label])`
-* Messaging Bridge 
-    * `MsgBridge(alias [,label])`
-* Message Bus 
-    * `MsgBus(alias [,label])`
+| Pattern | Macro | Image |
+| ------- | ----- | ----- |
+| Messaging Channel | `MsgChannel(alias [,label])` | ![Messaging Channel](sprites/queue.png) |
+| Point-to-Point Channel | `P2PChannel(alias [,label] )` | ![Point-to-Point Channel](sprites/queue.png) |
+| Publish-Subscribe Channel | `PubSubChannel(alias [,label])` | ![Publish-Subscribe Channel](sprites/queue.png) |
+| Datatype Channel | `DatatypeChannel(alias [,label])` | ![Datatype Channel](sprites/datatype_channel.png) |
+| Invalid Message Channel | `InvalidMsgChannel(alias [,label])` | ![Invalid Message Channel](sprites/invalid_message_channel.png) |
+| Dead Letter Channel | `DeadLetterChannel(alias [,label])` | ![Dead Letter Channel](sprites/dead_letter_queue.png) |
+| Guaranteed Delivery | TBD | – |
+| Channel Adapter | `ChannelAdapterLeft(alias [,label])` | ![Channel Adapter](sprites/channel_adapter_left.png) |
+| Channel Adapter | `ChannelAdapterRight(alias [,label])` | ![Channel Adapter](sprites/channel_adapter_right.png) |
+| Messaging Bridge | `MsgBridge(alias [,label])` | ![Messaging Bridge](sprites/bridge.png) |
+| Message Bus | `MsgBus(alias [,label])` | ![Message Bus](sprites/message_bus.png) |
 
-### System Managmenet
+### System Management
 
-* Control Bus
-    * `ControlBus(alias)` 
-* Detour
-    * `Detour(alias [,label])`
-* Wire Tap
-    * `WireTap(alias [,label])`
-* Message History
-    * TBD
-* Message Store
-    * `MessageStore(alias [,label])`
-* Smart Proxy
-    * `SmartProxy(alias [,label])`
-* Test Message
-    * `TestMessage(alias [,label])`
-* Channel Purger
-    * `ChannelPurger(alias [,label])` 
+| Pattern | Macro | Image |
+| ------- | ----- | ----- |
+| Control Bus | `ControlBus(alias)` | ![Control Bus](sprites/control_bus.png) |
+| Detour | `Detour(alias [,label])` | ![Detour](sprites/detour.png) |
+| Wire Tap | `WireTap(alias [,label])` | ![Wire Tap](sprites/wire_tap.png) |
+| Message History | TBD | – |
+| Message Store | `MessageStore(alias [,label])` | ![Message Store](sprites/message_store.png) |
+| Smart Proxy | `SmartProxy(alias [,label])` | ![Smart Proxy](sprites/smart_proxy.png) |
+| Test Message | `TestMessage(alias [,label])` | ![Test Message](sprites/test_message.png) |
+| Channel Purger | `ChannelPurger(alias [,label])` | ![Channel Purger](sprites/channel_purger.png) |
 
 ## Examples 
 
