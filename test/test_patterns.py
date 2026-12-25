@@ -98,7 +98,7 @@ PATTERNS = {
 NEEDS_TARGET = {"DynamicRouter", "DataEnricher"}  # last argument is a linked element
 NO_LABEL = {"ControlBus"}
 NO_BOX = {"ControlBus", "MessageStore"}           # only the image, never the stereotype
-HELPERS = {"Send", "Pipe", "LAYOUT_LEFT_RIGHT", "HIDE_STEREOTYPES"}
+HELPERS = {"Send", "Pipe", "NextTo", "LAYOUT_LEFT_RIGHT", "HIDE_STEREOTYPES"}
 LABEL = "Sample42"
 
 
@@ -139,12 +139,17 @@ def diagrams():
     result["send"] = pair + "Send(a, b)"
     result["pipe"] = pair + "Pipe(a, b)"
     result["left_right"] = "LAYOUT_LEFT_RIGHT()\n" + pair + "Send(a, b)"
+    items = ('Splitter(splitter)\nMessage(item1)\nMessage(item2)\nMessage(item3)\n'
+             "Send(splitter, item1)\nNextTo(item1, item2)\nNextTo(item2, item3)")
+    result["next_to"] = items
+    result["next_to_left_right"] = "LAYOUT_LEFT_RIGHT()\n" + items
     result["claim_check"] = (
         "ContentFilter(as_stereotype) <<$claim_check>>\n"
         'ContentFilter(as_label, "<$claim_check>")\n'
         f'ContentFilter(as_both, "{LABEL} <$claim_check>")')
     targets = "".join(f'rectangle "{name}" as {name}\n'
-                      for name in ["from", "to", "rulebase", "datasource"])
+                      for name in ["from", "to", "first", "second",
+                                   "rulebase", "datasource"])
     for name, snippet in snippets().items():
         if name not in ("EIP Start", "EIP Claim Check"):
             result[f"snippet_{snippet['prefix']}"] = targets + expand(snippet["body"])
@@ -280,6 +285,17 @@ class RenderingTest(unittest.TestCase):
         default, horizontal = self.svg("send").entities, self.svg("left_right").entities
         self.assertGreater(default["b"]["y"], default["a"]["y"] + 50)
         self.assertGreater(horizontal["b"]["x"], horizontal["a"]["x"] + 50)
+
+    def test_next_to(self):
+        for name, same, rising in [("next_to", "y", "x"), ("next_to_left_right", "x", "y")]:
+            with self.subTest(diagram=name):
+                svg = self.svg(name)
+                items = [svg.entities[f"item{number}"] for number in (1, 2, 3)]
+                self.assertEqual(len({item[same] for item in items}), 1)
+                positions = [item[rising] for item in items]
+                self.assertEqual(positions, sorted(set(positions)))
+                self.assertEqual([link["ends"] for link in svg.links if link["arrow"]],
+                                 [("splitter", "item1")])
 
     def test_claim_check(self):
         entities = self.svg("claim_check").entities

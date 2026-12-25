@@ -511,3 +511,6 @@ skinparam rectangle {
 
 !define Pipe(_from, _to) _from --> _to : Pipe
 
+' Places two elements side by side without a visible arrow
+!define NextTo(_first, _second) _first -[hidden]right- _second
+
