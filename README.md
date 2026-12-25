@@ -47,6 +47,7 @@ The file [`snippets/eip-plantuml.code-snippets`](snippets/eip-plantuml.code-snip
 | `eip-start` | A new diagram that includes EIP-PlantUML |
 | `eip-splitter`, `eip-msg-channel`, ... | The macro of a pattern, e.g. `Splitter(splitter, "Splitter")` |
 | `eip-send`, `eip-pipe` | A connection between two elements |
+| `eip-next-to` | Two elements side by side, without an arrow |
 | `eip-claim-check` | The claim check symbol, to be placed behind another pattern |
 | `eip-hide-stereotypes`, `eip-layout-left-right` | The settings for the whole diagram |
 
@@ -179,6 +180,29 @@ Send(dynamicrouter, queue2)
 results in the graphic below:
 
 ![Dynamic Message Router Example](images/dynamicrouter_example.png)
+
+### Elements Side by Side
+
+Use `NextTo(first, second)` to place two elements next to each other without a visible arrow, for example the messages that leave a splitter:
+
+```csharp
+HIDE_STEREOTYPES()
+
+Message(newOrder, "New order")
+Splitter(splitter, "Splitter")
+Message(item1, "Item 1")
+Message(item2, "Item 2")
+Message(item3, "Item 3")
+
+Send(newOrder, splitter)
+Send(splitter, item1)
+NextTo(item1, item2)
+NextTo(item2, item3)
+```
+
+![Elements Side by Side Example](images/next_to_example.png)
+
+With `LAYOUT_LEFT_RIGHT()` the elements are placed below each other instead.
 
 ### Claim Check 
 
