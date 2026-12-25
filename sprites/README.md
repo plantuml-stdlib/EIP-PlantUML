@@ -6,6 +6,7 @@ List of all PNG images in this directory:
 | --- | --- |
 | aggregator | ![aggregator.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/aggregator.png) |
 | bridge | ![bridge.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/bridge.png) |
+| channel_adapter | ![channel_adapter.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/channel_adapter.png) |
 | channel_adapter_left | ![channel_adapter_left.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/channel_adapter_left.png) |
 | channel_adapter_right | ![channel_adapter_right.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/channel_adapter_right.png) |
 | channel_purger | ![channel_purger.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/channel_purger.png) |

@@ -82,6 +82,7 @@ PATTERNS = {
     "DatatypeChannel": ("datatype channel", "datatype_channel"),
     "InvalidMsgChannel": ("invalid message channel", "invalid_message_channel"),
     "DeadLetterChannel": ("dead letter channel", "dead_letter_queue"),
+    "ChannelAdapter": ("channel adapter", "channel_adapter"),
     "ChannelAdapterLeft": ("channel adapter left", "channel_adapter_left"),
     "ChannelAdapterRight": ("channel adapter right", "channel_adapter_right"),
     "MsgBridge": ("messaging bridge", "bridge"),

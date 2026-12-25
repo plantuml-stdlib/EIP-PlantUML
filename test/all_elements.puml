@@ -22,6 +22,8 @@ Send(datatype, filter)
 Pipe(filter, filter2)
 
 MessageStore(store, "Message Store")
+ChannelAdapter(adapter, "Channel Adapter")
+Send(store, adapter)
 Send(filter2, store)
 
 @enduml

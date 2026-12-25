@@ -17,6 +17,13 @@ HR30L5c5PrLjg5esgChaAtYBStzAE4SLXwhrEHNEyWHg5QvKCLRbQHMYUTUS0gGNXjKsgnBDywgb35uX
 greAuCpnNVK26lcoH6DAV5rIVmK
 }
 
+sprite $channel_adapter [126x44/16z] {
+xPW5hiCm68CRvj_tl-rJf4WPOpe_ybPobNvXsXxJls9GH7e6ajvMokURyaVqx1kANKZFSWik-PY-RRQW-NNq_F3RyQGJ92WElKi5GT8aUjUe02Jwg00i-gW0
+ZaJlKZNV1PXIyx5AAsO5lJjt5D5Ew0tI43z2zt2N70V_0Rf2kEm4gFtfGQuv4lQdjtZDYMrtkeAvvXYejNHV-xdwwJZC-rC7RY7T903z1a0ommpjDC1qMbX6
+znMOT61aG2gd0QPJqbrwbQFHlbwacuIXN6j6ryY0TFRnwMGodPlpt5h7RN7SteRQqt976Uu8IvrTK6TMr5abOKPDM4qmLrByLIH_1StVFU3ldF1tZVWxPl_w
+0W
+}
+
 sprite $channel_adapter_left [40x88/16z] {
 xTOtiiKW40NHnYC3slzglvqYKzt97nCVUKCJyCrp9P-huyuU1-KUrUCWNxDv7AHpzk1m48_dY0u7eSypEHpGvfKz3kguYyT1jjka7AHhjk1m4EqsAGUXssqI
 3aARLzBEBZvx79Hx5EtME-9maCxXSl1yYDjkk-sssswxxUhiqbaKAXSiCfUJDMRkfUu0uIogXRFw5Cw2xjMj6n7XtQtQ3Y2SrRjm-PeL4AwCKK2vEkyCmbdP
@@ -434,6 +441,7 @@ skinparam defaultTextAlignment center
   Hide <<datatype channel>> stereotype
   Hide <<invalid message channel>> stereotype
   Hide <<dead letter channel>> stereotype
+  Hide <<channel adapter>>  stereotype
   Hide <<channel adapter left>>  stereotype
   Hide <<channel adapter right>>  stereotype
   Hide <<messaging bridge>> stereotype
@@ -797,6 +805,9 @@ _alias -- _datasource
 /'  EIP Pattern: Channel Adapter 
     Link: https://www.Leftenterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html
 '/
+!define ChannelAdapter(_alias) rectangle "<$channel_adapter>" as _alias <<channel adapter>> 
+!define ChannelAdapter(_alias, _label) rectangle "<$channel_adapter>\r _label" as _alias <<channel adapter>> 
+' Only the adapter, with the application on its left or right side
 !define ChannelAdapterLeft(_alias) rectangle "<$channel_adapter_left>" as _alias <<channel adapter left>> 
 !define ChannelAdapterLeft(_alias, _label) rectangle "<$channel_adapter_left>\r _label" as _alias <<channel adapter left>> 
 !define ChannelAdapterRight(_alias) rectangle "<$channel_adapter_right>" as _alias <<channel adapter right>> 
