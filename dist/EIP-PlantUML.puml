@@ -56,13 +56,24 @@ xT7NOe0W38NX0u4mJTx_QRk7DX1xs_5TENvbuGNtASTWE5WwKw3SfM2dJSAhE7PLE_19ArQou6mo5ew4
 kBLMQ_KZsE5Y3VkeQS2pekPFPWiWmudGj15eQlGYiAZg96mY_u3j8oUoyCiz0W
 }
 
+sprite $competing_consumers [108x60/16z] {
+xPbLeiCm30JDgcNO-v-sp0pnFfpVmhI9B8hvQf8E85rtQTV9wNh3fMPozD_rEY8qbm12SWcM2CKbM2C4bs2B37S9ziWOb_KXIjRIPiDTUu4Ihc77cig83S6A
+PWan7nkMT3V-B8UAB03ym1orDwapfYEEphr-RLgIn8nr-OBY2JLbRoAudA9wHgrScmAbBhkyDX7giireSL1Thkd4DBjYgccYkWmW-uEf9tFzBLFKPQoeQyFU
+TFqjT-foqajwrtEm9JUWwfwhR_62FS9q4QyXCJQ8CKyzo_mSnS-z_9h2hvNy7e3Vs_1xDdulok-n-RC3VoRYpthy6PO_c_Dt3lnT2YFc-RilGexwty5ITkRK
+Pm5C5W
+}
+
 sprite $composed_message_processor [154x65/16z] {
 xTc5aGGn34JHCRCx_solbXcbu_u1gDumU5485oq_f0i8PPHHHXbbb5566MMKVT4xBMCCbodC-1m7DEvdyXbFomAY4SeCYli4MG7Gev78B81PdBOiOzKA9zXd
 wsQsghA4NJs8P9SukUnG2-_85W0NEBaiuhHkPB8LBhqhIxcKMblhVOo9yvwIkRoQiHhHnxoOKT-MfHX3yDuvQytfFcl-kQFfJsPSx36b-zcXRDwxqrvicehC
 droQCjbSRPgsh5Z1qsbYLVUwTre7O4JPStCUDarHPb2Tz8dUHn0yDt_0kyQFb_tSDyU5CSPLHCeeeumooYYZZ3BAVl6RumS
 }
 
-sprite $content_based_router [106x20/16z] Ow0VuCS0j5AAeHgNTWgL4gzzrAPHcqPj6hLfrAPHc-XO4z8F
+sprite $content_based_router [118x54/16z] {
+xPY50GGX4CHmPwV_Rj_TRTv80pbT0khLQBE3LXGATYWaQpLRL9PrnrD-mPf44jsQC2MnhO8PvGZoEgi6tseom7x2fg07yjTa2ved_pckeZdo_-eQgYLFHDzH
+37dwXuvio2jT52IjgEWamdT2ek9YCdeW5yni37bomTZPI20Np6maE79B-8PYQGMpM4l2R0mH2oPXJZPFBfXGph6GwYSKpCrMONVJuidH6t7sbJ1xUEmuM1EH
+lt_bxzK_dy4uWs4mpc366GpV-lbFU1JC-wsZO2O
+}
 
 sprite $content_filter [117x38/16z] {
 xTY50OH034JHtIGuPFglzjnTXvFy1XwwbiO8j_HoD5tlvz500mqKHp7GTD3pQ1u31HeT0GMy5ZwwT8ce0tik4rqsLF9-D6Tn7FGULFj-yANbFc0_hz-3PbMH
@@ -120,9 +131,16 @@ YI5sSFLqa3NkstvTUDwtGOjRuTlLNMhoCcGXL9ooIlAJSMrPtI7-hyReXDJ48hlXkn3fHMZc6340TbO8
 k1YXmhCeCwK8CG1qaMfHM1Q_db-1JD8Vppa
 }
 
-sprite $durable_subscriber [80x55/16z] {
-xTIr0SDG54FHntBd_QSDfmufh6ieZ-63iLkvsSfzExudJvuyUVAoAdcUrm1Jpl8I7T4eakSpVhpJFDlL2987gkSDp2wWdU45bWMxTlVuK0yJqI2-tyuRwlTM
-Wkfr4Rrp7CzwJhNsvokI9q-UF7dSjW
+sprite $durable_subscriber [106x60/16z] {
+xTS5RiOm343XjI75ilpkVzenyvOuF_c9ND5NRdDrycqfRIkSh02QtQ76OyqPge2K8a1rXNQmT3SaWzrJwb0UfWBTKpBqQLJCz-IrfxcvdhuCvMakaDqSurqs
+oTBw_Y9zoEP8G4zljZysJGAjCoHH-IuUwsbOKbibYImxUxBgZX3v-IvtbfuwAIcayVUUYEEx_BqqN4ZZLVa-qnEIuexmBwIGGjAwIW9wMYN13mVci08OIzH1
+6bcf-UTmE2vt-VgYA8fk
+}
+
+sprite $dynamic_router [100x74/16z] {
+xPT5biGm50E31Xbq_zjE3pDtxNvj0_MU5Vaxook2CcUX5Ru0IwPlqKUaAobMquwjsknQRV98QEQxtC-5v6Zk1sleRZjgE8UreOOqN5b3dYuhALZBdBJ1Coya
+MxqjdBIWbRuj7EVOdmedSOLZAtrsQqTdQBgjD3PhYszvMsdfTxCswIjynzl2IR-PjJzopELVZckTD-xlOyzDnApbaS8HHEQ00o2Go7ttwraBEF3_Mju1h1Ko
+QsE_uWdYkmhsdNUCmJjiN97iH3kwtUd4VG5ElTuwAftuBNJYjoGuSHj9FVRsSE2atvNZ1W
 }
 
 sprite $event_message [36x51/16z] {
@@ -139,6 +157,15 @@ otmxfaRsWqCslvDpWGuTEdJefFeF-G4
 sprite $filter [106x36/16z] {
 xTT50eGm50FG6Tnp_zEYVrjlqMIBlBhyaeQfEejKCQHkCaDJ5qNg0juvLw94YT9G1Kho4tC0j7cW93ynIy1GXKdo4_rI3KdRsqYJuIVvUT99hNVMY3XfbBzb
 ZQ14YTBvf-NpRm3cC0i
+}
+
+sprite $guaranteed_delivery [126x84/16z] {
+xTS5jjmm38NXQv9HqlvNMsudvBASGhx3xytCdvXEWeCGAHSJESM0I3bvNFAvw-YrP1EbTT7HIkCUSHAwr0X3dfl7UyG5UwuBmPJJLq0xjg9ah8i3e-259C1O
+hzXm4bznTJ2M1dO2uvCa3jOuOgyJFWWBugdZmClhAgprXACH0I0np3d5IMu0m07cg4sko0lirOmpyK0fi3S2pde1sCEUua9cG75NFJ6SmDmaaWI1OSzVHg8W
+39YRH8Ai6Nalatk7tZdla5jtNCrtdJQjOisYhuGp2LWpz5Hdqq5z_RBRT3d1t8Wu6kdBlhD6RJeSUS2S1EorWa-gVPxw_FXhwc6C2Lk3y48IOSllnbuRjW8F
+utxGj1bh72Jkv6tlFZky5th3MQh2hUHaWt9bhJcLBXdNGigbsQWbfq2bvOJVvF5uF0RXHgfQmvrrrLyT06e_IJ-fuTxwZIF_NwwwGVWdFLoaN3_851rMeYQg
+mhtNsZkBgZJ26gwgDWhO2DHKgriHPqwua9WNvBjC8auwpB7EwiemrtGsyjeMrDjirRKbzTcEMrEVd3QhwcV_JFsfF_Md_jIV-XZp__p3JrRhdohNFr6lVvjO
+_oPrlxS
 }
 
 sprite $invalid_message_channel [125x82/16z] {
@@ -242,7 +269,10 @@ D4FiNuslzQhtihVJ4wn2g_5nmAA6_zeu9LLOlQ_6Ey44LJCLhswNyseyEC1oN8xd_f6wsSHVYBU3RtUV
 RNOsHCPKa2G1LYASISKEofWA6kxKLy4M9m5tsOOWQS2UgE5XVJoaP-mAal24rx_rHIls1U8S_NsHf4IVYah2As8ZVa94LFul-Ey
 }
 
-sprite $nondurable_subscriber [80x55/16z] xSmn4G0m40IXS_3-tSR4LXaGm6hNsgtqvUVp-Nm-dy_dy_byFf-lzG
+sprite $nondurable_subscriber [80x60/16z] {
+xPQ50OD00CJgSc_xJzl207Zmom21zrnsWp4clbXVAULx9tqrGtvIKMsKcY4_6JFha-3nYbqF2TqljGzWdpxxx7kfdHnn7ufadttsuUyb_vxplS7t4DzhV4_o
+lSltE8ynvWy
+}
 
 sprite $normalizer [136x65/16z] {
 xTQ54kH020JGPjo0___QqzNiJgtDXRDNdhAk19hWz-EA0-mH5oQO8yx8za4m2e0oOAnN043jCDKRVceDXbhV9B9H1yv6XP4ojXDh8ZFTRB2198Hh90cxY-Am
@@ -260,10 +290,11 @@ x_IYTkPppXrzreihwRc-JIqW0tibSgJ2qxG-bgjnnFOCQ_U8EmBckcUlX-ztPoxMotQaZZaLjchcczAn
 mcZHsLQV5ZwJLZaAHKVDATY8gOnPKiXD4-Saf5njb9o2n5nJu9MxtMwtMuyyepbd4PxB_EnV6n3hNvhV57dUwC_O-NUvTJtoujnkjuy
 }
 
-sprite $polling_consumer [72x43/16z] {
-xTQ5OGCn44JH4SDI_zM6cLSn-tu1xq28NMMx2OPTTFREvgHEh4mjhZef0QWgFQUGyb3EQuvOYy89pnMX5IVPNGLlwxBWaDtLyAv6RYVQGntlwknrfZsKyJwg
-FYVONThmiQG-fvj9mHTHSJac6LzMf--xy4r1TxI-R4UEXbqv9_LTKNRZjBuRX_DEdCBmEctYSvBT3gZZOzRXTu8El8zuxRpW6V1Qv84r1qFRinI7LgmwYDDu
-jDg7QF_dUPhkb5uZ_j1stzYStNGB
+sprite $polling_consumer [108x54/16z] {
+xPZLOGGn34J7ZAlflzem9_RzQ1Mwry0pUoHyDxcVGCQNTD5NIL-uEjJf_ybrTSLSMoivdkugapnc7_CWPt7dkLobj9Vvf2QixYHNaYFZ7LaawRiyq5dnYSgk
+wahPUOOX4LyGPMYw2YcSuXSpbg4vBpxGi99rFLVa0n4B8fEQop-eAfPKSLekHv836wHgkK1I73PaEYsNa05Rf6Yv3cRiQLAKN9SVvKuM7PTax2aaMRJEHWkN
+L6HHSf4pRrHBMUzVvqwH_ZLyeeMjYYoMBiCr_6LdOngUUS3kBiS4ipUg263rze8PCFfJK0Km-YlXf0866U21n0WOP9i7cdXOPBO7XduMNMEJiHymg1qCQYA3
+Mi-cXhMlpQ-zbAlBibTfseErv1O
 }
 
 sprite $process_manager [106x60/16z] {
@@ -319,12 +350,11 @@ xTLLSi0m38JXDKe1oVS_RHcY56MNw-_zd_K4SQDksbGuealHjGI4oBe5-94at661Mss7qLK2V9AQWZVu
 
 sprite $routing_slip [105x19/16z] Ow0NuCS4-2J9rOYGHG1azNZbI98S31QDMZHg4GU-j8yinumcnu8aDnf7DB5erA9HY-XMyG4
 
-sprite $selective_consumer [117x54/16z] {
-xTXL6Xin34NXAvaaWxp_rHQcNvYSr9xY_seumI5i-hwmwTZJxnVz7oNdOuh1yMvHJjLgKT5ScwdV8-hhUOXJCLaTzRK5N2Arj3Gg5d6BS-DrqL9nNpI_AjeK
-ZpYZDT4kU8oxNn4j6Syuu_bHgNWk6CsEEiChacT7IyHBndEZpl1QodEZDM20kPbH6ZnWoQTHfv5n9MQCSEtJQ51L2OHpEM28qSVHZNYwc3H48yxGUDJhGNA7
-rOOnIIwsxkhUZ6xYjeeRniHy6UtTX0UY5FHI17p1cCD48cBc_aDBTw8YUY3VwHKWAiPmIrl7p5fh_L1zy-FLo7ZxdHxObXJ6Mr7nsBYACI5VHGz7ik5ePFpS
-hrU5nez8tucxd3H64gwDHmFXGl4OqlZ3A8d3jQGOmORteZDsIpepYkOmeFgfqL3nMgYO5Hs_T6XkSjGtl18B9aUH5Syvu-bHj8Hdo3pcHya2dkW92wBW9_jI
-4oo9WflYFcS9Yw90AOmxadciYo9Plib6ouoLqIqR2JXmqee35aT18VUg4drCcdiLjzSJi-_1aYK6-WsU3VwF_e_kwoi
+sprite $selective_consumer [108x54/16z] {
+xPY7ZeGm34GlOTSE9lRy_zTUzpP0elbgHWt8I0-Fqf--MoG1eccMsF4eancM79-L_3HMOpLMOsNYlcVAuQnK55Q7eHgqf51MWNB-B8yL9OwLrUZsdKnp4Akp
+cXuIhTQ5iBB9XDTo14lhrDUg0QnY7m6U-cf0PO_Hok6i1FAk-26laf2EPXNFYeTpTn80PyzsjZ3cRIpb-oe1_y0wXtBFCbObxuJ8ZwnktEH-Hpbi4Gj0ttqC
+suVv0rUJqSZlA8SjP05lFylrrd42RjuhZ_sESfZ8zBxJJ5puL2_33Ie3UlEgElRtW8jtiIgGDx0sPEXbBSrmLzyucxbZGT_Or-TTY_hyph7SYVZBGMDvF4Uv
+2F2U4ZD79T0qYv1YrfInafLVi5R6xW7YzpRnUxRulMZy7Zl-xD3ENutLM8qLV5VvJNUmyNe1
 }
 
 sprite $service_activator [121x55/16z] {
@@ -430,6 +460,7 @@ skinparam defaultTextAlignment center
   Hide <<transactional consumer>> stereotype
   Hide <<polling consumer>> stereotype
   Hide <<event-driven consumer>> stereotype
+  Hide <<competing consumers>> stereotype
   Hide <<message dispatcher>> stereotype
   Hide <<selective consumer>> stereotype
   Hide <<durable subscriber>> stereotype
@@ -441,6 +472,7 @@ skinparam defaultTextAlignment center
   Hide <<datatype channel>> stereotype
   Hide <<invalid message channel>> stereotype
   Hide <<dead letter channel>> stereotype
+  Hide <<guaranteed delivery>> stereotype
   Hide <<channel adapter>>  stereotype
   Hide <<channel adapter left>>  stereotype
   Hide <<channel adapter right>>  stereotype
@@ -556,13 +588,13 @@ skinparam defaultTextAlignment center
 
 ' Does require a dynamic rulebase to be linked autoamtically
 !definelong DynamicRouter(_alias, _rulebase) 
-rectangle "<$message_router>\r" as _alias <<dynamic message router>> 
+rectangle "<$dynamic_router>\r" as _alias <<dynamic message router>> 
 _alias -- _rulebase
 !enddefinelong
 
 ' Does require a dynamic rulebase to be linked autoamtically
 !definelong DynamicRouter(_alias, _label, _rulebase) 
-rectangle "<$message_router>\r _label" as _alias <<dynamic message router>>
+rectangle "<$dynamic_router>\r _label" as _alias <<dynamic message router>>
 _alias -- _rulebase
 !enddefinelong
 
@@ -724,8 +756,10 @@ _alias -- _datasource
 
 /'  EIP Pattern: Competing Consumers
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html
-    No special element required. Can be done in code by adding multiple consumers.
+    The consumers can also be drawn one by one
 '/
+!define CompetingConsumers(_alias) rectangle "<$competing_consumers>" as _alias <<competing consumers>> 
+!define CompetingConsumers(_alias, _label) rectangle "<$competing_consumers>\r _label" as _alias <<competing consumers>> 
 
 /'  EIP Pattern: Message Dispatcher
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html
@@ -802,8 +836,9 @@ _alias -- _datasource
 
 /'  EIP Pattern: Guaranteed Delivery
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html
-    TBS: THere is no specific metapther for quaranteed delivery
 '/
+!define GuaranteedDelivery(_alias) rectangle "<$guaranteed_delivery>" as _alias <<guaranteed delivery>> 
+!define GuaranteedDelivery(_alias, _label) rectangle "<$guaranteed_delivery>\r _label" as _alias <<guaranteed delivery>> 
 
 /'  EIP Pattern: Channel Adapter 
     Link: https://www.Leftenterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html

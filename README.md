@@ -29,6 +29,8 @@ to link to the latest version available in the master repository.
 After including the `EIP-PlantUML.puml` file you can start using the EIP patterns as shown below. 
 
 ```c#
+LAYOUT_LEFT_RIGHT()
+
 MsgChannel(channel1, "Channel 1")
 MsgChannel(channel2, "Channel 2")
 Message(msg, "Message")
@@ -84,7 +86,7 @@ The following pattern are currently supported:
 | Message Router | `MessageRouter(alias [,label])` | ![Message Router](sprites/message_router.png) |
 | Content-Based Router | `ContentBasedRouter(alias [,label])` | ![Content-Based Router](sprites/content_based_router.png) |
 | Message Filter | `MessageFilter(alias [,label])` | ![Message Filter](sprites/message_filter.png) |
-| Dynamic Router | `DynamicRouter(alias [,label], dynamicrulebase)` | ![Dynamic Router](sprites/message_router.png) |
+| Dynamic Router | `DynamicRouter(alias [,label], dynamicrulebase)` | ![Dynamic Router](sprites/dynamic_router.png) |
 | Recipient List | `RecipientList(alias [,label])` | ![Recipient List](sprites/recipient_list.png) |
 | Splitter | `Splitter(alias [,label])` | ![Splitter](sprites/splitter.png) |
 | Aggregator | `Aggregator(alias [,label])` | ![Aggregator](sprites/aggregator.png) |
@@ -121,7 +123,7 @@ The following pattern are currently supported:
 | Transactional Client | `TransactionalConsumer(alias [,label])` | ![Transactional Client](sprites/transactional_consumer.png) |
 | Polling Consumer | `PollingConsumer(alias [,label])` | ![Polling Consumer](sprites/polling_consumer.png) |
 | Event-Driven Consumer | `EventDrivenConsumer(alias [,label])` | ![Event-Driven Consumer](sprites/eventdriven_consumer.png) |
-| Competing Consumers | TBD | – |
+| Competing Consumers | `CompetingConsumers(alias [,label])` | ![Competing Consumers](sprites/competing_consumers.png) |
 | Message Dispatcher | `MessageDispatcher(alias [,label])` | ![Message Dispatcher](sprites/message_dispatcher.png) |
 | Selective Consumer (Message Selector) | `SelectiveConsumer(alias [,label])` | ![Selective Consumer (Message Selector)](sprites/selective_consumer.png) |
 | Durable Subscription | `DurableSubscriber(alias [,label])` | ![Durable Subscription](sprites/durable_subscriber.png) |
@@ -139,7 +141,7 @@ The following pattern are currently supported:
 | Datatype Channel | `DatatypeChannel(alias [,label [,type]])` | ![Datatype Channel](sprites/datatype_channel.png) |
 | Invalid Message Channel | `InvalidMsgChannel(alias [,label])` | ![Invalid Message Channel](sprites/invalid_message_channel.png) |
 | Dead Letter Channel | `DeadLetterChannel(alias [,label])` | ![Dead Letter Channel](sprites/dead_letter_queue.png) |
-| Guaranteed Delivery | TBD | – |
+| Guaranteed Delivery | `GuaranteedDelivery(alias [,label])` | ![Guaranteed Delivery](sprites/guaranteed_delivery.png) |
 | Channel Adapter | `ChannelAdapter(alias [,label])` | ![Channel Adapter](sprites/channel_adapter.png) |
 | Channel Adapter, application on the left | `ChannelAdapterLeft(alias [,label])` | ![Channel Adapter, application on the left](sprites/channel_adapter_left.png) |
 | Channel Adapter, application on the right | `ChannelAdapterRight(alias [,label])` | ![Channel Adapter, application on the right](sprites/channel_adapter_right.png) |
@@ -422,7 +424,7 @@ The [C4 Model](http://c4model.com/) is a elegant way introduced by Simon Brow fo
 
 ## Icon Credits
 
-The sprites `p2p_channel`, `pubsub_channel`, `datatype_channel`, `message_broker`, `filter` and `channel_adapter` are redrawn and simplified from the pattern icons of [enterpriseintegrationpatterns.com](https://www.enterpriseintegrationpatterns.com/) by Gregor Hohpe and Bobby Woolf, which are available under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+The sprites `p2p_channel`, `pubsub_channel`, `datatype_channel`, `message_broker`, `filter`, `channel_adapter`, `content_based_router`, `dynamic_router`, `durable_subscriber`, `nondurable_subscriber`, `selective_consumer`, `polling_consumer`, `competing_consumers` and `guaranteed_delivery` are redrawn and simplified from the pattern icons of [enterpriseintegrationpatterns.com](https://www.enterpriseintegrationpatterns.com/) by Gregor Hohpe and Bobby Woolf, which are available under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license.
 
 ## Feedback
 

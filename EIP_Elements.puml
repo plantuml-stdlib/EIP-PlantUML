@@ -42,6 +42,7 @@ skinparam defaultTextAlignment center
   Hide <<transactional consumer>> stereotype
   Hide <<polling consumer>> stereotype
   Hide <<event-driven consumer>> stereotype
+  Hide <<competing consumers>> stereotype
   Hide <<message dispatcher>> stereotype
   Hide <<selective consumer>> stereotype
   Hide <<durable subscriber>> stereotype
@@ -53,6 +54,7 @@ skinparam defaultTextAlignment center
   Hide <<datatype channel>> stereotype
   Hide <<invalid message channel>> stereotype
   Hide <<dead letter channel>> stereotype
+  Hide <<guaranteed delivery>> stereotype
   Hide <<channel adapter>>  stereotype
   Hide <<channel adapter left>>  stereotype
   Hide <<channel adapter right>>  stereotype
@@ -168,13 +170,13 @@ skinparam defaultTextAlignment center
 
 ' Does require a dynamic rulebase to be linked autoamtically
 !definelong DynamicRouter(_alias, _rulebase) 
-rectangle "<$message_router>\r" as _alias <<dynamic message router>> 
+rectangle "<$dynamic_router>\r" as _alias <<dynamic message router>> 
 _alias -- _rulebase
 !enddefinelong
 
 ' Does require a dynamic rulebase to be linked autoamtically
 !definelong DynamicRouter(_alias, _label, _rulebase) 
-rectangle "<$message_router>\r _label" as _alias <<dynamic message router>>
+rectangle "<$dynamic_router>\r _label" as _alias <<dynamic message router>>
 _alias -- _rulebase
 !enddefinelong
 
@@ -336,8 +338,10 @@ _alias -- _datasource
 
 /'  EIP Pattern: Competing Consumers
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html
-    No special element required. Can be done in code by adding multiple consumers.
+    The consumers can also be drawn one by one
 '/
+!define CompetingConsumers(_alias) rectangle "<$competing_consumers>" as _alias <<competing consumers>> 
+!define CompetingConsumers(_alias, _label) rectangle "<$competing_consumers>\r _label" as _alias <<competing consumers>> 
 
 /'  EIP Pattern: Message Dispatcher
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html
@@ -414,8 +418,9 @@ _alias -- _datasource
 
 /'  EIP Pattern: Guaranteed Delivery
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html
-    TBS: THere is no specific metapther for quaranteed delivery
 '/
+!define GuaranteedDelivery(_alias) rectangle "<$guaranteed_delivery>" as _alias <<guaranteed delivery>> 
+!define GuaranteedDelivery(_alias, _label) rectangle "<$guaranteed_delivery>\r _label" as _alias <<guaranteed delivery>> 
 
 /'  EIP Pattern: Channel Adapter 
     Link: https://www.Leftenterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html
