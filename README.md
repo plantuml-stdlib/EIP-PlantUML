@@ -152,7 +152,7 @@ The following pattern are currently supported:
 | Control Bus | `ControlBus(alias)` | ![Control Bus](sprites/control_bus.png) |
 | Detour | `Detour(alias [,label])` | ![Detour](sprites/detour.png) |
 | Wire Tap | `WireTap(alias [,label])` | ![Wire Tap](sprites/wire_tap.png) |
-| Message History | TBD | – |
+| Message History | `MessageHistory(alias [,label], history)` | ![Message History](sprites/message.png) |
 | Message Store | `MessageStore(alias [,label])` | ![Message Store](sprites/message_store.png) |
 | Smart Proxy | `SmartProxy(alias [,label])` | ![Smart Proxy](sprites/smart_proxy.png) |
 | Test Message | `TestMessage(alias [,label])` | ![Test Message](sprites/test_message.png) |
@@ -199,6 +199,25 @@ Send(document, documents)
 ![Datatype Channel Example](images/datatype_channel_example.png)
 
 You can use every [sprite of this library](sprites/README.md) or your own. PlantUML does not check whether the messages match the type.
+
+### Message History
+
+A Message History lists the stations a message has passed through. The history is always the last argument, `\n` separates the stations:
+
+```csharp
+Message(order, "Order")
+Splitter(splitter, "Splitter")
+MessageHistory(item, "Order Item", "1. Splitter")
+MessageTranslator(translator, "Translator")
+MessageHistory(translated, "Order Item", "1. Splitter\n2. Translator")
+
+Send(order, splitter)
+Send(splitter, item)
+Send(item, translator)
+Send(translator, translated)
+```
+
+![Message History Example](images/message_history_example.png)
 
 ### Elements Side by Side
 

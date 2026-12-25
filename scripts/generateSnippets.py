@@ -56,6 +56,9 @@ def arguments(name, params):
         if param == "type":
             args.append(f"${{{number}|{','.join(MESSAGE_TYPES)}|}}")
             continue
+        if param == "history":  # backslashes are doubled in snippets
+            args.append(f'"${{{number}:1. First station\\\\n2. Second station}}"')
+            continue
         field = f"${{{number}:{defaults.get(param, param)}}}"
         args.append(f'"{field}"' if param == "label" else field)
     return ", ".join(args)
