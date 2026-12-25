@@ -58,6 +58,7 @@ The following pattern are currently supported:
 | Message Routing | Pipes and Filters | `Pipe(from, to)` ||||
 | Message Routing | Pipes and Filters | `Filter(alias [,label])` | | | |
 | Message Routing | Message Router | `MessageRouter(alias [,label])` | | | |
+| Message Routing | Content-Based Router | `ContentBasedRouter(alias [,label])` | | | |
 | Message Routing | Message Filter | `MessageFilter(alias [,label])` | | | |
 | Message Routing | Dynamic Router | `DynamicRouter(alias [,label], dynamicrulebase)` | | | |
 | Message Routing | Recipient List | `RecipientList(alias [,label])` | | | |
@@ -276,6 +277,17 @@ LAYOUT_LEFT_RIGHT()
 ## Tests
 
 Tests and scripts are located in the `test`folder of this project.
+
+### Pattern Tests: test_patterns.py
+
+Renders every pattern from the `dist` file and checks its stereotype, label, sprite and links. It also checks that the `dist` file, the sprites and this README are up to date.
+
+The tests need Python 3, Java and a `plantuml.jar` in the `scripts` folder (or its path in `PLANTUML_JAR`). Graphviz is not required. Without the jar, the rendering tests are skipped.
+
+```bash
+python3 test/test_patterns.py            # all tests
+python3 test/test_patterns.py -k label   # only tests with "label" in their name
+```
 
 ### Test Script: testlabel.sh 
 
