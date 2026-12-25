@@ -43,14 +43,52 @@ public class DrawSprites {
 
     /** A horizontal arrow from x1 to x2, in either direction. */
     static void arrow(double x1, double x2, double y) {
-        double direction = Math.signum(x2 - x1);
-        line(x1, y, x2 - 8 * direction, y);
+        arrow(x1, y, x2, y);
+    }
+
+    static void arrow(double x1, double y1, double x2, double y2) {
+        double length = Math.hypot(x2 - x1, y2 - y1);
+        double dx = (x2 - x1) / length, dy = (y2 - y1) / length;
+        line(x1, y1, x2 - 8 * dx, y2 - 8 * dy);
         Path2D head = new Path2D.Double();
-        head.moveTo(x2, y);
-        head.lineTo(x2 - 10 * direction, y - 4);
-        head.lineTo(x2 - 10 * direction, y + 4);
+        head.moveTo(x2, y2);
+        head.lineTo(x2 - 10 * dx - 4 * dy, y2 - 10 * dy + 4 * dx);
+        head.lineTo(x2 - 10 * dx + 4 * dy, y2 - 10 * dy - 4 * dx);
         head.closePath();
         g.fill(head);
+    }
+
+    static void dot(double x, double y) {
+        g.fill(new Ellipse2D.Double(x - 3, y - 3, 6, 6));
+    }
+
+    static void diamond(double x, double y) {
+        Path2D diamond = new Path2D.Double();
+        diamond.moveTo(x - 6, y);
+        diamond.lineTo(x, y - 6);
+        diamond.lineTo(x + 6, y);
+        diamond.lineTo(x, y + 6);
+        diamond.closePath();
+        g.fill(diamond);
+    }
+
+    /** One input that is switched to one of three outputs. */
+    static void routerSwitch(double y) {
+        line(2, y, 34, y);
+        dot(34, y);
+        line(34, y, 74, y - 19);
+        for (int i = -1; i <= 1; i++) {
+            dot(74, y + 19 * i);
+            line(74, y + 19 * i, 98, y + 19 * i);
+        }
+    }
+
+    /** An arrow that splits into two. */
+    static void subscription() {
+        line(2, 30, 34, 30);
+        line(34, 15, 34, 45);
+        arrow(34, 74, 15);
+        arrow(34, 74, 45);
     }
 
     /** A white box around a center point. */
@@ -108,5 +146,67 @@ public class DrawSprites {
         line(100, 32, 118, 32);
         g.draw(new Ellipse2D.Double(113, 12, 10, 20));
         save("channel_adapter");
+
+        start(118, 54);
+        routerSwitch(27);
+        for (int i = -1; i <= 1; i++) box(105, 27 + 19 * i, 14, 13);
+        save("content_based_router");
+
+        start(100, 74);
+        routerSwitch(24);
+        Stroke solid = g.getStroke();
+        g.setStroke(new BasicStroke(1.3f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10,
+                new float[] {3, 3}, 0));
+        line(54, 16, 54, 62);
+        g.setStroke(solid);
+        arrow(54, 73, 54, 57);
+        save("dynamic_router");
+
+        start(106, 60);
+        subscription();
+        g.setStroke(new BasicStroke(2.6f));
+        g.draw(new Arc2D.Double(84, 3, 12, 14, 0, 180, Arc2D.OPEN));
+        g.fill(new RoundRectangle2D.Double(80, 10, 20, 15, 4, 4));
+        save("durable_subscriber");
+
+        start(80, 60);
+        subscription();
+        save("nondurable_subscriber");
+
+        start(108, 54);
+        box(64, 27, 84, 50);
+        arrow(2, 42, 27);
+        g.draw(new Ellipse2D.Double(42, 13, 28, 28));
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+        g.drawString("?", 56 - g.getFontMetrics().stringWidth("?") / 2f, 34);
+        arrow(70, 90, 27);
+        diamond(95, 27);
+        save("selective_consumer");
+
+        start(108, 54);
+        box(64, 27, 84, 50);
+        arrow(2, 56, 27);
+        g.draw(new Arc2D.Double(46, 9, 36, 36, 0, 160, Arc2D.OPEN));
+        g.draw(new Arc2D.Double(46, 9, 36, 36, 200, 160, Arc2D.OPEN));
+        arrow(49.5, 13.5, 46.5, 24);
+        diamond(82, 27);
+        save("polling_consumer");
+
+        start(108, 60);
+        box(64, 30, 84, 56);
+        arrow(2, 50, 30);
+        for (int y : new int[] {12, 30, 48}) {
+            arrow(50, 30, 85, y);
+            diamond(91, y);
+        }
+        save("competing_consumers");
+
+        startWithPipe(84);
+        arrow(30, 96, 48);
+        g.draw(new Ellipse2D.Double(50, 56, 26, 8));
+        line(50, 60, 50, 78);
+        line(76, 60, 76, 78);
+        g.draw(new Arc2D.Double(50, 74, 26, 8, 180, 180, Arc2D.OPEN));
+        save("guaranteed_delivery");
     }
 }

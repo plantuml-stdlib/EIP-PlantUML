@@ -12,6 +12,7 @@ List of all PNG images in this directory:
 | channel_purger | ![channel_purger.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/channel_purger.png) |
 | claim_check | ![claim_check.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/claim_check.png) |
 | command_message | ![command_message.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/command_message.png) |
+| competing_consumers | ![competing_consumers.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/competing_consumers.png) |
 | composed_message_processor | ![composed_message_processor.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/composed_message_processor.png) |
 | content_based_router | ![content_based_router.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/content_based_router.png) |
 | content_filter | ![content_filter.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/content_filter.png) |
@@ -23,9 +24,11 @@ List of all PNG images in this directory:
 | detour | ![detour.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/detour.png) |
 | document_message | ![document_message.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/document_message.png) |
 | durable_subscriber | ![durable_subscriber.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/durable_subscriber.png) |
+| dynamic_router | ![dynamic_router.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/dynamic_router.png) |
 | event_message | ![event_message.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/event_message.png) |
 | eventdriven_consumer | ![eventdriven_consumer.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/eventdriven_consumer.png) |
 | filter | ![filter.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/filter.png) |
+| guaranteed_delivery | ![guaranteed_delivery.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/guaranteed_delivery.png) |
 | invalid_message_channel | ![invalid_message_channel.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/invalid_message_channel.png) |
 | message | ![message.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/message.png) |
 | message_broker | ![message_broker.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/message_broker.png) |

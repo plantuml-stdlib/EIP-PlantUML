@@ -234,6 +234,12 @@
     "body": "EventDrivenConsumer(${1:eventDrivenConsumer}, \"${2:Event Driven Consumer}\")",
     "description": "Messaging Endpoints: Event Driven Consumer"
   },
+  "EIP Competing Consumers": {
+    "scope": "plantuml",
+    "prefix": "eip-competing-consumers",
+    "body": "CompetingConsumers(${1:competingConsumers}, \"${2:Competing Consumers}\")",
+    "description": "Messaging Endpoints: Competing Consumers"
+  },
   "EIP Message Dispatcher": {
     "scope": "plantuml",
     "prefix": "eip-message-dispatcher",
@@ -305,6 +311,12 @@
     "prefix": "eip-dead-letter-channel",
     "body": "DeadLetterChannel(${1:deadLetterChannel}, \"${2:Dead Letter Channel}\")",
     "description": "Messaging Channels: Dead Letter Channel"
+  },
+  "EIP Guaranteed Delivery": {
+    "scope": "plantuml",
+    "prefix": "eip-guaranteed-delivery",
+    "body": "GuaranteedDelivery(${1:guaranteedDelivery}, \"${2:Guaranteed Delivery}\")",
+    "description": "Messaging Channels: Guaranteed Delivery"
   },
   "EIP Channel Adapter": {
     "scope": "plantuml",

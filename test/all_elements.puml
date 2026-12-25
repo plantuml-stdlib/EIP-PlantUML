@@ -28,6 +28,21 @@ MessageHistory(history, "Message History", "1. Station A\n2. Station B")
 Send(adapter, history)
 MsgBusHorizontal(bus, "Message Bus", 350)
 Send(history, bus)
+
+rectangle "Rule Base" as rules
+ContentBasedRouter(content_router, "Content-Based Router")
+DynamicRouter(dynamic_router, "Dynamic Router", rules)
+DurableSubscriber(durable, "Durable Subscriber")
+NonDurableSubscriber(nondurable, "Non-Durable Subscriber")
+SelectiveConsumer(selective, "Selective Consumer")
+PollingConsumer(polling, "Polling Consumer")
+CompetingConsumers(competing, "Competing Consumers")
+GuaranteedDelivery(guaranteed, "Guaranteed Delivery")
+Send(content_router, durable)
+Send(content_router, nondurable)
+Send(dynamic_router, selective)
+Send(dynamic_router, polling)
+Send(guaranteed, competing)
 Send(filter2, store)
 
 @enduml
