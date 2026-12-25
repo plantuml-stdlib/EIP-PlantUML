@@ -354,6 +354,12 @@
     "body": "WireTap(${1:wireTap}, \"${2:Wire Tap}\")",
     "description": "Systems Management: Wire Tap"
   },
+  "EIP Message History": {
+    "scope": "plantuml",
+    "prefix": "eip-message-history",
+    "body": "MessageHistory(${1:messageHistory}, \"${2:Message History}\", \"${3:1. First station\\\\n2. Second station}\")",
+    "description": "Systems Management: Message History"
+  },
   "EIP Message Store": {
     "scope": "plantuml",
     "prefix": "eip-message-store",

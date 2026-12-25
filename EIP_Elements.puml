@@ -61,6 +61,7 @@ skinparam defaultTextAlignment center
   Hide <<control bus>> stereotype
   Hide <<detour>> stereotype
   Hide <<wire tap>> stereotype
+  Hide <<message history>> stereotype
   Hide <<message store>> stereotype
   Hide <<smart proxy>> stereotype
   Hide <<test message>> stereotype
@@ -471,8 +472,10 @@ Hide <<control bus>> stereotype
 
 /'  EIP Pattern: Message History
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageHistory.html
-    TB: This is rather hard to do
 '/
+' _history lists the stations of the message, separated by \n
+!define MessageHistory(_alias, _history) rectangle "<$message>\n----\n _history" as _alias <<message history>>
+!define MessageHistory(_alias, _label, _history) rectangle "<$message>\r _label\n----\n _history" as _alias <<message history>>
 
 /'  EIP Pattern: Message Store
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html

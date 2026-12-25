@@ -91,12 +91,14 @@ PATTERNS = {
     "ControlBus": ("control bus", "control_bus"),
     "Detour": ("detour", "detour"),
     "WireTap": ("wire tap", "wire_tap"),
+    "MessageHistory": ("message history", "message"),
     "MessageStore": ("message store", "message_store"),
     "SmartProxy": ("smart proxy", "smart_proxy"),
     "TestMessage": ("test message", "test_message"),
     "ChannelPurger": ("channel purger", "channel_purger"),
 }
 NEEDS_TARGET = {"DynamicRouter", "DataEnricher"}  # last argument is a linked element
+HISTORY = ["Station A", "Station B"]              # last argument of MessageHistory
 NO_LABEL = {"ControlBus"}
 NO_BOX = {"ControlBus", "MessageStore"}           # only the image, never the stereotype
 HELPERS = {"Send", "Pipe", "NextTo", "LAYOUT_LEFT_RIGHT", "HIDE_STEREOTYPES"}
@@ -109,6 +111,8 @@ def call(macro, alias, label=None):
         args.append(f'"{label}"')
     if macro in NEEDS_TARGET:
         args.append("target")
+    if macro == "MessageHistory":
+        args.append('"' + "\\n".join(HISTORY) + '"')
     return f"{macro}({', '.join(args)})"
 
 
@@ -117,7 +121,7 @@ def expand(body):
     text = body if isinstance(body, str) else "\n".join(body)
     text = re.sub(r"\$\{\d+:([^}]*)\}", r"\1", text)
     text = re.sub(r"\$\{\d+\|([^,|]*)[^}]*\}", r"\1", text)  # first choice of a list
-    return re.sub(r"(?<!\\)\$\d", "", text).replace("\\$", "$")
+    return re.sub(r"(?<!\\)\$\d", "", text).replace("\\$", "$").replace("\\\\", "\\")
 
 
 def snippets():
@@ -254,7 +258,10 @@ class RenderingTest(unittest.TestCase):
 
     def test_label(self):
         def check(macro, alias, entities):
-            self.assertEqual(labels(entities[alias]), [LABEL] if alias == "labelled" else [])
+            expected = [LABEL] if alias == "labelled" else []
+            if macro == "MessageHistory":
+                expected = expected + HISTORY
+            self.assertEqual(labels(entities[alias]), expected)
         self.check_each("pattern", check)
 
     def test_sprite(self):
@@ -331,7 +338,10 @@ class RenderingTest(unittest.TestCase):
             with self.subTest(macro=macro):
                 entities = self.svg(f"snippet_{snippet['prefix']}").entities
                 self.assertIn(alias, entities, "syntax error or missing macro")
-                self.assertEqual(" ".join(labels(entities[alias])), label or "")
+                expected = label or ""
+                if macro == "MessageHistory":
+                    expected += " 1. First station 2. Second station"
+                self.assertEqual(" ".join(labels(entities[alias])), expected)
 
     def test_claim_check_snippet(self):
         element = self.svg("snippet_eip-claim-check").entities["filter"]
