@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Tests for the EIP-PlantUML macros. Needs Python 3 and Java, but no Graphviz.
+
+Run all:   python3 test/test_patterns.py
+Run some:  python3 test/test_patterns.py -k label
+
+The rendering tests need scripts/plantuml.jar, or a path in PLANTUML_JAR.
+"""
+import os
+import re
+import struct
+import subprocess
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "EIP_Elements.puml"
+DIST = ROOT / "dist" / "EIP-PlantUML.puml"
+SPRITES = ROOT / "sprites"
+JAR = Path(os.environ.get("PLANTUML_JAR", ROOT / "scripts" / "plantuml.jar")).resolve()
+
+# macro: (stereotype, sprite or None)
+PATTERNS = {
+    # Message Construction
+    "Message": ("message", "message"),
+    "CommandMessage": ("command message", "command_message"),
+    "DocumentMessage": ("document message", "document_message"),
+    "EventMessage": ("event message", "event_message"),
+    "RequestReply": ("request-reply", "request_reply"),
+    "ReturnAddress": ("return address", "return_address"),
+    "CorrelationIdentifier": ("correlation identifier", "correlation_identifier"),
+    "MessageSequence": ("message sequence", "message_sequence"),
+    "MessageExpiration": ("message expiration", "message_expiration"),
+    # Message Routing
+    "Filter": ("filter", None),
+    "MessageRouter": ("message router", "message_router"),
+    "ContentBasedRouter": ("content-based router", "content_based_router"),
+    "MessageFilter": ("message filter", "message_filter"),
+    "DynamicRouter": ("dynamic message router", "message_router"),
+    "RecipientList": ("recipient list", "recipient_list"),
+    "Splitter": ("splitter", "splitter"),
+    "Aggregator": ("aggregator", "aggregator"),
+    "Resequencer": ("resequencer", "resequencer"),
+    "ComposedMessageProcessor": ("composed msg processor", "composed_message_processor"),
+    "RoutingSlip": ("routing slip", "routing_slip"),
+    "ProcessManager": ("process manager", "process_manager"),
+    "MessageBroker": ("message broker", None),
+    # Message Transformation
+    "MessageTranslator": ("message translator", "message_translator"),
+    "Wrapper": ("wrapper", "wrapper"),
+    "Unwrapper": ("unwrapper", "unwrapper"),
+    "DataEnricher": ("data enricher", "data_enricher"),
+    "ContentFilter": ("content filter", "content_filter"),
+    "Normalizer": ("normalizer", "normalizer"),
+    # Messaging Endpoints
+    "MessageEndpoint": ("message endpoint", "message_endpoint"),
+    "MessagingGateway": ("messaging gateway", "messaging_gateway"),
+    "MessagingMapper": ("messaging mapper", "messaging_mapper"),
+    "TransactionalProducer": ("transactional producer", "transactional_producer"),
+    "TransactionalConsumer": ("transactional consumer", "transactional_consumer"),
+    "PollingConsumer": ("polling consumer", "polling_consumer"),
+    "EventDrivenConsumer": ("event-driven consumer", "eventdriven_consumer"),
+    "MessageDispatcher": ("message dispatcher", "message_dispatcher"),
+    "SelectiveConsumer": ("selective consumer", "selective_consumer"),
+    "DurableSubscriber": ("durable subscriber", "durable_subscriber"),
+    "NonDurableSubscriber": ("non-durable subscriber", "nondurable_subscriber"),
+    "ServiceActivator": ("service activator", "service_activator"),
+    # Messaging Channels
+    "MsgChannel": ("message channel", "queue"),
+    "P2PChannel": ("point-to-point channel", "queue"),
+    "PubSubChannel": ("publish-subscribe channel", "queue"),
+    "DatatypeChannel": ("datatype channel", "datatype_channel"),
+    "InvalidMsgChannel": ("invalid message channel", "invalid_message_channel"),
+    "DeadLetterChannel": ("dead letter channel", "dead_letter_queue"),
+    "ChannelAdapterLeft": ("channel adapter left", "channel_adapter_left"),
+    "ChannelAdapterRight": ("channel adapter right", "channel_adapter_right"),
+    "MsgBridge": ("messaging bridge", "bridge"),
+    "MsgBus": ("message bus", "message_bus"),
+    # System Management
+    "ControlBus": ("control bus", "control_bus"),
+    "Detour": ("detour", "detour"),
+    "WireTap": ("wire tap", "wire_tap"),
+    "MessageStore": ("message store", "message_store"),
+    "SmartProxy": ("smart proxy", "smart_proxy"),
+    "TestMessage": ("test message", "test_message"),
+    "ChannelPurger": ("channel purger", "channel_purger"),
+}
+NEEDS_TARGET = {"DynamicRouter", "DataEnricher"}  # last argument is a linked element
+NO_LABEL = {"ControlBus"}                         # also never shows its stereotype
+HELPERS = {"Send", "Pipe", "LAYOUT_LEFT_RIGHT", "HIDE_STEREOTYPES"}
+LABEL = "Sample42"
+
+
+def call(macro, alias, label=None):
+    args = [alias]
+    if label:
+        args.append(f'"{label}"')
+    if macro in NEEDS_TARGET:
+        args.append("target")
+    return f"{macro}({', '.join(args)})"
+
+
+def diagrams():
+    """Name and body of every diagram the rendering tests look at."""
+    result = {}
+    for macro, (_, sprite) in PATTERNS.items():
+        lines = ['rectangle "Target" as target', call(macro, "plain")]
+        if macro not in NO_LABEL:
+            lines.append(call(macro, "labelled", LABEL))
+        result[f"hidden_{macro}"] = "\n".join(lines + ["HIDE_STEREOTYPES()"])
+        if sprite:
+            # Same background as the element, so that the images are comparable.
+            color = " #transparent" if macro == "ControlBus" else ""
+            lines.append(f'rectangle "<${sprite}>" as reference{color}')
+        result[f"pattern_{macro}"] = "\n".join(lines)
+    pair = 'Message(a, "A")\nMsgChannel(b, "B")\n'
+    result["send"] = pair + "Send(a, b)"
+    result["pipe"] = pair + "Pipe(a, b)"
+    result["left_right"] = "LAYOUT_LEFT_RIGHT()\n" + pair + "Send(a, b)"
+    result["claim_check"] = (
+        "ContentFilter(as_stereotype) <<$claim_check>>\n"
+        'ContentFilter(as_label, "<$claim_check>")\n'
+        f'ContentFilter(as_both, "{LABEL} <$claim_check>")')
+    return result
+
+
+class Svg:
+    """The parts of a rendered diagram that the tests need."""
+
+    def __init__(self, path):
+        self.entities, self.links, ids = {}, [], {}
+        for group in ET.parse(path).getroot().iterfind(".//{*}g"):
+            if group.get("class") == "entity":
+                rect = group.find("{*}rect")
+                name = group.get("data-qualified-name")
+                ids[group.get("id")] = name
+                self.entities[name] = {
+                    "texts": [(t.text or "").strip() for t in group.iterfind(".//{*}text")],
+                    "images": [i.get("{http://www.w3.org/1999/xlink}href")
+                               for i in group.iterfind(".//{*}image")],
+                    "x": float(rect.get("x")), "y": float(rect.get("y")),
+                }
+            elif group.get("class") == "link":
+                self.links.append({
+                    "ends": (group.get("data-entity-1"), group.get("data-entity-2")),
+                    "arrow": group.find("{*}polygon") is not None,
+                    "texts": [t.text for t in group.iterfind(".//{*}text")],
+                })
+        for link in self.links:
+            link["ends"] = tuple(ids.get(end) for end in link["ends"])
+
+
+def stereotypes(element):
+    return [t for t in element["texts"] if t.startswith("«")]
+
+
+def labels(element):
+    return [t for t in element["texts"] if t and not t.startswith("«")]
+
+
+class RenderingTest(unittest.TestCase):
+    """Renders the generated dist file, which is what users include."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not JAR.is_file():
+            raise unittest.SkipTest(f"{JAR} not found")
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.folder = Path(tmp.name)
+        for name, body in diagrams().items():
+            (cls.folder / f"{name}.puml").write_text(
+                f"@startuml\n!pragma layout smetana\n!include {DIST}\n{body}\n@enduml\n",
+                encoding="utf-8")
+        # One Java process for all diagrams: starting one per diagram is slow.
+        run = subprocess.run(
+            ["java", "-Djava.awt.headless=true", "-jar", str(JAR),
+             "-tsvg", "-nbthread", "auto", str(cls.folder)],
+            capture_output=True, text=True, timeout=300)
+        cls.output = run.stdout + run.stderr
+        cls.exit_code = run.returncode
+
+    def svg(self, name):
+        path = self.folder / f"{name}.svg"
+        self.assertTrue(path.is_file(), f"{name} was not rendered\n{self.output}")
+        return Svg(path)
+
+    def check_each(self, prefix, check):
+        """Call check(macro, alias, entities) for every variant of every pattern."""
+        for macro in PATTERNS:
+            for alias in ["plain"] + ([] if macro in NO_LABEL else ["labelled"]):
+                with self.subTest(macro=macro, variant=alias):
+                    entities = self.svg(f"{prefix}_{macro}").entities
+                    self.assertIn(alias, entities, "syntax error or missing macro")
+                    check(macro, alias, entities)
+
+    def test_no_syntax_errors(self):
+        self.assertEqual(self.exit_code, 0, self.output)
+
+    def test_stereotype(self):
+        def check(macro, alias, entities):
+            expected = [] if macro == "ControlBus" else [f"«{PATTERNS[macro][0]}»"]
+            self.assertEqual(stereotypes(entities[alias]), expected)
+        self.check_each("pattern", check)
+
+    def test_label(self):
+        def check(macro, alias, entities):
+            self.assertEqual(labels(entities[alias]), [LABEL] if alias == "labelled" else [])
+        self.check_each("pattern", check)
+
+    def test_sprite(self):
+        def check(macro, alias, entities):
+            sprite, images = PATTERNS[macro][1], entities[alias]["images"]
+            expected = entities["reference"]["images"] if sprite else []
+            self.assertEqual(len(images), len(expected))
+            # Not assertEqual, which would print the image data.
+            self.assertTrue(images == expected, f"does not show sprite {sprite}")
+        self.check_each("pattern", check)
+
+    def test_hide_stereotypes(self):
+        def check(macro, alias, entities):
+            self.assertEqual(stereotypes(entities[alias]), [])
+        self.check_each("hidden", check)
+
+    def test_linked_target(self):
+        for macro in PATTERNS:
+            with self.subTest(macro=macro):
+                ends = [link["ends"] for link in self.svg(f"pattern_{macro}").links]
+                expected = [("plain", "target"), ("labelled", "target")]
+                self.assertEqual(ends, expected if macro in NEEDS_TARGET else [])
+
+    def test_send(self):
+        self.assertEqual(self.svg("send").links,
+                         [{"ends": ("a", "b"), "arrow": True, "texts": []}])
+
+    def test_pipe(self):
+        self.assertEqual(self.svg("pipe").links,
+                         [{"ends": ("a", "b"), "arrow": True, "texts": ["Pipe"]}])
+
+    def test_layout_direction(self):
+        default, horizontal = self.svg("send").entities, self.svg("left_right").entities
+        self.assertGreater(default["b"]["y"], default["a"]["y"] + 50)
+        self.assertGreater(horizontal["b"]["x"], horizontal["a"]["x"] + 50)
+
+    def test_claim_check(self):
+        entities = self.svg("claim_check").entities
+        for alias, texts in [("as_stereotype", []), ("as_label", []), ("as_both", [LABEL])]:
+            with self.subTest(variant=alias):
+                element = entities[alias]
+                self.assertEqual(len(element["images"]), 2)
+                self.assertEqual(labels(element), texts)
+
+
+class SourceTest(unittest.TestCase):
+    """Checks the files themselves. Needs no Java."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.source = SOURCE.read_text(encoding="utf-8")
+        cls.dist = DIST.read_text(encoding="utf-8")
+
+    def test_every_macro_is_tested(self):
+        found = set(re.findall(r"^!(?:definelong|define|procedure)\s+(\w+)\(",
+                               self.source, re.M))
+        self.assertEqual(found, set(PATTERNS) | HELPERS)
+
+    def test_every_macro_is_in_readme(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        documented = set(re.findall(r"`(\w+)\(", readme))
+        self.assertEqual(set(PATTERNS) - documented, set())
+
+    def test_dist_is_up_to_date(self):
+        def lines(text):
+            return [line.rstrip() for line in text.splitlines() if line.strip()]
+
+        sprites = [line for path in SPRITES.glob("*.puml")
+                   for line in lines(path.read_text(encoding="utf-8"))]
+        macros = lines(re.sub(r"^\s*!include.*", "", self.source, flags=re.M))
+        dist = lines(self.dist)[1:]  # without the "Autogenerated" line
+        hint = "run scripts/mergePuml.csx"
+        # The order of the sprites depends on the file system.
+        self.assertEqual(sorted(dist[:len(sprites)]), sorted(sprites), hint)
+        self.assertEqual(dist[len(sprites):], macros, hint)
+
+    def test_sprites_match_png(self):
+        self.assertEqual({p.stem for p in SPRITES.glob("*.png")},
+                         {p.stem for p in SPRITES.glob("*.puml")})
+        for path in sorted(SPRITES.glob("*.puml")):
+            with self.subTest(sprite=path.stem):
+                match = re.match(r"sprite \$(\w+) \[(\d+)x(\d+)/16z\]",
+                                 path.read_text(encoding="utf-8"))
+                self.assertIsNotNone(match, "not a sprite definition")
+                size = struct.unpack(">II", path.with_suffix(".png").read_bytes()[16:24])
+                self.assertEqual((match[1], int(match[2]), int(match[3])),
+                                 (path.stem, *size))
+
+
+if __name__ == "__main__":
+    unittest.main()
