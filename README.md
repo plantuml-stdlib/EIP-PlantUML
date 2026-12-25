@@ -29,6 +29,8 @@ to link to the latest version available in the master repository.
 After including the `EIP-PlantUML.puml` file you can start using the EIP patterns as shown below. 
 
 ```c#
+LAYOUT_LEFT_RIGHT()
+
 MsgChannel(channel1, "Channel 1")
 MsgChannel(channel2, "Channel 2")
 Message(msg, "Message")
