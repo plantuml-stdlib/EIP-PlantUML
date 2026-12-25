@@ -42,7 +42,7 @@ PATTERNS = {
     "MessageSequence": ("message sequence", "message_sequence"),
     "MessageExpiration": ("message expiration", "message_expiration"),
     # Message Routing
-    "Filter": ("filter", None),
+    "Filter": ("filter", "filter"),
     "MessageRouter": ("message router", "message_router"),
     "ContentBasedRouter": ("content-based router", "content_based_router"),
     "MessageFilter": ("message filter", "message_filter"),
@@ -54,7 +54,7 @@ PATTERNS = {
     "ComposedMessageProcessor": ("composed msg processor", "composed_message_processor"),
     "RoutingSlip": ("routing slip", "routing_slip"),
     "ProcessManager": ("process manager", "process_manager"),
-    "MessageBroker": ("message broker", None),
+    "MessageBroker": ("message broker", "message_broker"),
     # Message Transformation
     "MessageTranslator": ("message translator", "message_translator"),
     "Wrapper": ("wrapper", "wrapper"),
@@ -77,8 +77,8 @@ PATTERNS = {
     "ServiceActivator": ("service activator", "service_activator"),
     # Messaging Channels
     "MsgChannel": ("message channel", "queue"),
-    "P2PChannel": ("point-to-point channel", "queue"),
-    "PubSubChannel": ("publish-subscribe channel", "queue"),
+    "P2PChannel": ("point-to-point channel", "p2p_channel"),
+    "PubSubChannel": ("publish-subscribe channel", "pubsub_channel"),
     "DatatypeChannel": ("datatype channel", "datatype_channel"),
     "InvalidMsgChannel": ("invalid message channel", "invalid_message_channel"),
     "DeadLetterChannel": ("dead letter channel", "dead_letter_queue"),
@@ -325,6 +325,12 @@ class SourceTest(unittest.TestCase):
 
     def test_dist_is_up_to_date(self):
         self.assertEqual(self.dist, mergePuml.render(), "run scripts/mergePuml.py")
+
+    def test_sprites_are_distinct(self):
+        images = {}
+        for path in sorted(SPRITES.glob("*.png")):
+            images.setdefault(path.read_bytes(), []).append(path.stem)
+        self.assertEqual([names for names in images.values() if len(names) > 1], [])
 
     def test_sprites_match_png(self):
         self.assertEqual({p.stem for p in SPRITES.glob("*.png")},

@@ -8,4 +8,17 @@ Message(msg, "Message")
 Send(channel1, msg)
 Send(msg, channel2)
 
+P2PChannel(p2p, "Point-to-Point Channel")
+PubSubChannel(pubsub, "Publish-Subscribe Channel")
+DatatypeChannel(datatype, "Datatype Channel")
+MessageBroker(broker, "Message Broker")
+MessageBroker(broker2)
+Filter(filter, "Filter")
+Filter(filter2)
+
+Send(p2p, broker)
+Send(pubsub, broker2)
+Send(datatype, filter)
+Pipe(filter, filter2)
+
 @enduml

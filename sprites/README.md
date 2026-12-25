@@ -24,8 +24,10 @@ List of all PNG images in this directory:
 | durable_subscriber | ![durable_subscriber.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/durable_subscriber.png) |
 | event_message | ![event_message.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/event_message.png) |
 | eventdriven_consumer | ![eventdriven_consumer.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/eventdriven_consumer.png) |
+| filter | ![filter.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/filter.png) |
 | invalid_message_channel | ![invalid_message_channel.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/invalid_message_channel.png) |
 | message | ![message.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/message.png) |
+| message_broker | ![message_broker.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/message_broker.png) |
 | message_bus | ![message_bus.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/message_bus.png) |
 | message_dispatcher | ![message_dispatcher.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/message_dispatcher.png) |
 | message_endpoint | ![message_endpoint.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/message_endpoint.png) |
@@ -39,8 +41,10 @@ List of all PNG images in this directory:
 | messaging_mapper | ![messaging_mapper.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/messaging_mapper.png) |
 | nondurable_subscriber | ![nondurable_subscriber.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/nondurable_subscriber.png) |
 | normalizer | ![normalizer.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/normalizer.png) |
+| p2p_channel | ![p2p_channel.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/p2p_channel.png) |
 | polling_consumer | ![polling_consumer.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/polling_consumer.png) |
 | process_manager | ![process_manager.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/process_manager.png) |
+| pubsub_channel | ![pubsub_channel.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/pubsub_channel.png) |
 | queue | ![queue.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/queue.png) |
 | recipient_list | ![recipient_list.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/recipient_list.png) |
 | request_reply | ![request_reply.png](https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/sprites/request_reply.png) |
