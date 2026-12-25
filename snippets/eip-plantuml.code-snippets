@@ -336,6 +336,18 @@
     "body": "MsgBus(${1:msgBus}, \"${2:Message Bus}\")",
     "description": "Messaging Channels: Msg Bus"
   },
+  "EIP Msg Bus Horizontal": {
+    "scope": "plantuml",
+    "prefix": "eip-msg-bus-horizontal",
+    "body": "MsgBusHorizontal(${1:msgBusHorizontal}, \"${2:Message Bus Horizontal}\", ${3:300})",
+    "description": "Messaging Channels: Msg Bus Horizontal"
+  },
+  "EIP Msg Bus Vertical": {
+    "scope": "plantuml",
+    "prefix": "eip-msg-bus-vertical",
+    "body": "MsgBusVertical(${1:msgBusVertical}, \"${2:Message Bus Vertical}\", ${3:5})",
+    "description": "Messaging Channels: Msg Bus Vertical"
+  },
   "EIP Control Bus": {
     "scope": "plantuml",
     "prefix": "eip-control-bus",

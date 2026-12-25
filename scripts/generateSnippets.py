@@ -36,7 +36,7 @@ def macros(source):
         if match := SECTION.match(line):
             section = match[1].replace("Message Construct", "Message Construction")
         elif match := MACRO.match(line):
-            params = [p.strip(" _$") for p in match[2].split(",") if p.strip()]
+            params = [p.split("=")[0].strip(" _$") for p in match[2].split(",") if p.strip()]
             if match[1] not in found or len(params) > len(found[match[1]][1]):
                 found[match[1]] = (section, params)
     for macro, (section, params) in found.items():
@@ -50,7 +50,8 @@ def snippet(prefix, body, description):
 def arguments(name, params):
     """The arguments of a macro call as fields that the Tab key moves between."""
     first, *rest = name.split(" ")
-    defaults = {"alias": first.lower() + "".join(rest), "label": name.replace("Msg", "Message")}
+    defaults = {"alias": first.lower() + "".join(rest), "label": name.replace("Msg", "Message"),
+                "width": 300, "lines": 5}
     args = []
     for number, param in enumerate(params, 1):
         if param == "type":

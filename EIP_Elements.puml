@@ -440,6 +440,32 @@ _alias -- _datasource
 !define MsgBus(_alias) rectangle "<$message_bus>" as _alias <<message bus>> 
 !define MsgBus(_alias, _label) rectangle "<$message_bus>\r _label" as _alias <<message bus>> 
 
+' A bus for the default layout, $width in pixels. The class gives every bus its own width.
+!procedure MsgBusHorizontal($alias, $label=" ", $width=300)
+!$class = "bus_" + $alias
+<style>
+componentDiagram {
+  .$class {
+    MinimumWidth $width
+  }
+}
+</style>
+queue "$label" as $alias <<message bus>> <<$class>>
+hide <<$class>> stereotype
+!endprocedure
+
+' A bus for LAYOUT_LEFT_RIGHT(), $lines is the number of empty lines above and below the label
+!procedure MsgBusVertical($alias, $label=" ", $lines=5)
+!$space = ""
+!$count = 0
+!while $count < $lines
+!$space = $space + "\n"
+!$count = $count + 1
+!endwhile
+!$text = $space + $label + $space
+database "$text" as $alias <<message bus>>
+!endprocedure
+
 
 /'  ########################################################
     ################## Systems Management  ################# 
