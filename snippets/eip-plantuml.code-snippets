@@ -396,6 +396,18 @@
     "body": "Pipe(${1:from}, ${2:to})",
     "description": "EIP-PlantUML: Pipe"
   },
+  "EIP Route Condition": {
+    "scope": "plantuml",
+    "prefix": "eip-route-condition",
+    "body": "Route(${1:from}, ${2:to}, ${3|event_message,document_message,command_message|}, \"${4:condition}\")",
+    "description": "EIP-PlantUML: Route with a condition"
+  },
+  "EIP Route": {
+    "scope": "plantuml",
+    "prefix": "eip-route",
+    "body": "Route(${1:from}, ${2:to}, ${3|event_message,document_message,command_message|})",
+    "description": "EIP-PlantUML: Route"
+  },
   "EIP Next To": {
     "scope": "plantuml",
     "prefix": "eip-next-to",

@@ -101,7 +101,7 @@ NEEDS_TARGET = {"DynamicRouter", "DataEnricher"}  # last argument is a linked el
 HISTORY = ["Station A", "Station B"]              # last argument of MessageHistory
 NO_LABEL = {"ControlBus"}
 NO_BOX = {"ControlBus", "MessageStore"}           # only the image, never the stereotype
-HELPERS = {"Send", "Pipe", "NextTo", "LAYOUT_LEFT_RIGHT", "HIDE_STEREOTYPES"}
+HELPERS = {"Send", "Pipe", "NextTo", "Route", "LAYOUT_LEFT_RIGHT", "HIDE_STEREOTYPES"}
 LABEL = "Sample42"
 
 
@@ -149,6 +149,9 @@ def diagrams():
              "Send(splitter, item1)\nNextTo(item1, item2)\nNextTo(item2, item3)")
     result["next_to"] = items
     result["next_to_left_right"] = "LAYOUT_LEFT_RIGHT()\n" + items
+    result["route"] = (
+        "ContentBasedRouter(router)\n" + pair + "Route(router, a, event_message)\n"
+        f'Route(router, b, document_message, "{LABEL} > 1")')
     result["datatype_channel_type"] = (
         'DatatypeChannel(plain, "Plain")\n'
         f'DatatypeChannel(typed, "{LABEL}", event_message)\nEventMessage(event)')
@@ -189,6 +192,8 @@ class Svg:
                     "ends": (group.get("data-entity-1"), group.get("data-entity-2")),
                     "arrow": group.find("{*}polygon") is not None,
                     "texts": [t.text for t in group.iterfind(".//{*}text")],
+                    "images": [i.get("{http://www.w3.org/1999/xlink}href")
+                               for i in group.iterfind(".//{*}image")],
                 })
         for link in self.links:
             link["ends"] = tuple(ids.get(end) for end in link["ends"])
@@ -287,11 +292,11 @@ class RenderingTest(unittest.TestCase):
 
     def test_send(self):
         self.assertEqual(self.svg("send").links,
-                         [{"ends": ("a", "b"), "arrow": True, "texts": []}])
+                         [{"ends": ("a", "b"), "arrow": True, "texts": [], "images": []}])
 
     def test_pipe(self):
         self.assertEqual(self.svg("pipe").links,
-                         [{"ends": ("a", "b"), "arrow": True, "texts": ["Pipe"]}])
+                         [{"ends": ("a", "b"), "arrow": True, "texts": ["Pipe"], "images": []}])
 
     def test_layout_direction(self):
         default, horizontal = self.svg("send").entities, self.svg("left_right").entities
@@ -308,6 +313,23 @@ class RenderingTest(unittest.TestCase):
                 self.assertEqual(positions, sorted(set(positions)))
                 self.assertEqual([link["ends"] for link in svg.links if link["arrow"]],
                                  [("splitter", "item1")])
+
+    def test_route(self):
+        links = self.svg("route").links
+        self.assertEqual([link["ends"] for link in links], [("router", "a"), ("router", "b")])
+        self.assertEqual(["".join(link["texts"]).split() for link in links],
+                         [[], [LABEL, ">", "1"]])
+        for link in links:
+            self.assertTrue(link["arrow"])
+            self.assertEqual(len(link["images"]), 1)
+        self.assertTrue(links[0]["images"] != links[1]["images"], "same icon on both arrows")
+
+    def test_route_snippets(self):
+        for prefix, texts in [("eip-route", ""), ("eip-route-condition", "condition")]:
+            with self.subTest(prefix=prefix):
+                link, = self.svg(f"snippet_{prefix}").links
+                self.assertEqual("".join(link["texts"]).strip(), texts)
+                self.assertEqual(len(link["images"]), 1)
 
     def test_datatype_channel_type(self):
         for name in ["datatype_channel_type", "snippet_eip-datatype-channel-typed"]:

@@ -47,6 +47,7 @@ The file [`snippets/eip-plantuml.code-snippets`](snippets/eip-plantuml.code-snip
 | `eip-start` | A new diagram that includes EIP-PlantUML |
 | `eip-splitter`, `eip-msg-channel`, ... | The macro of a pattern, e.g. `Splitter(splitter, "Splitter")` |
 | `eip-send`, `eip-pipe` | A connection between two elements |
+| `eip-route`, `eip-route-condition` | An arrow with a message type, with or without a condition |
 | `eip-next-to` | Two elements side by side, without an arrow |
 | `eip-claim-check` | The claim check symbol, to be placed behind another pattern |
 | `eip-hide-stereotypes`, `eip-layout-left-right` | The settings for the whole diagram |
@@ -181,6 +182,29 @@ Send(dynamicrouter, queue2)
 results in the graphic below:
 
 ![Dynamic Message Router Example](images/dynamicrouter_example.png)
+
+### Content-Based Router
+
+Use `Route(from, to, type [, condition])` to show which message a router sends where. The type is the name of a sprite, for example `event_message`, `document_message` or `command_message`:
+
+```csharp
+HIDE_STEREOTYPES()
+
+Message(incoming, "Incoming")
+ContentBasedRouter(router, "Router")
+MsgChannel(events, "Events")
+MsgChannel(documents, "Documents")
+MsgChannel(commands, "Commands")
+
+Send(incoming, router)
+Route(router, events, event_message)
+Route(router, documents, document_message, "amount > 100")
+Route(router, commands, command_message)
+```
+
+![Content-Based Router Example](images/content_based_router_example.png)
+
+`Route` works between all elements, for example with a Message Router, Recipient List or Message Filter. PlantUML does not check whether the type matches the target.
 
 ### Datatype Channel
 

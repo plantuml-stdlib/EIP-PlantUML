@@ -539,7 +539,7 @@ skinparam defaultTextAlignment center
 
 /'  EIP Pattern: Contend-based Router
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html
-    TODO: This should be done in a function, with more flexibility
+    Use Route() for the outgoing arrows to show which message goes where
 '/
 !define ContentBasedRouter(_alias) rectangle "<$content_based_router>" as _alias <<content-based router>> 
 !define ContentBasedRouter(_alias, _label) rectangle "<$content_based_router>\r _label" as _alias <<content-based router>> 
@@ -907,6 +907,10 @@ skinparam rectangle {
 !define Send(_from, _to) _from --> _to
 
 !define Pipe(_from, _to) _from --> _to : Pipe
+
+' An arrow with the type of the message, _type is the name of a sprite, e.g. event_message
+!define Route(_from, _to, _type) _from --> _to : <$_type>
+!define Route(_from, _to, _type, _condition) _from --> _to : <$_type>\n _condition
 
 ' Places two elements side by side without a visible arrow
 !define NextTo(_first, _second) _first -[hidden]right- _second
