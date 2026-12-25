@@ -26,6 +26,8 @@ ChannelAdapter(adapter, "Channel Adapter")
 Send(store, adapter)
 MessageHistory(history, "Message History", "1. Station A\n2. Station B")
 Send(adapter, history)
+MsgBusHorizontal(bus, "Message Bus", 350)
+Send(history, bus)
 Send(filter2, store)
 
 @enduml

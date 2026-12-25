@@ -87,6 +87,8 @@ PATTERNS = {
     "ChannelAdapterRight": ("channel adapter right", "channel_adapter_right"),
     "MsgBridge": ("messaging bridge", "bridge"),
     "MsgBus": ("message bus", "message_bus"),
+    "MsgBusHorizontal": ("message bus", None),
+    "MsgBusVertical": ("message bus", None),
     # System Management
     "ControlBus": ("control bus", "control_bus"),
     "Detour": ("detour", "detour"),
@@ -149,6 +151,10 @@ def diagrams():
              "Send(splitter, item1)\nNextTo(item1, item2)\nNextTo(item2, item3)")
     result["next_to"] = items
     result["next_to_left_right"] = "LAYOUT_LEFT_RIGHT()\n" + items
+    result["bus_size"] = (
+        'Message(message)\nMsgBusHorizontal(narrow, "Bus", 200)\n'
+        'MsgBusHorizontal(wide, "Bus", 400)\nMsgBusVertical(short, "Bus", 1)\n'
+        'MsgBusVertical(tall, "Bus", 8)')
     result["route"] = (
         "ContentBasedRouter(router)\n" + pair + "Route(router, a, event_message)\n"
         f'Route(router, b, document_message, "{LABEL} > 1")')
@@ -177,15 +183,22 @@ class Svg:
         self.entities, self.links, ids = {}, [], {}
         for group in ET.parse(path).getroot().iterfind(".//{*}g"):
             if group.get("class") == "entity":
-                rect = group.find("{*}rect")
+                shape = group.find("{*}rect")
+                if shape is None:  # the pipe and the cylinder of the message buses
+                    shape = group.find("{*}path")
+                numbers = [float(n) for n in re.findall(r"[-\d.]+", shape.get("d", ""))]
+                left, top = numbers[::2], numbers[1::2]
                 name = group.get("data-qualified-name")
                 ids[group.get("id")] = name
                 self.entities[name] = {
                     "texts": [(t.text or "").strip() for t in group.iterfind(".//{*}text")],
                     "images": [i.get("{http://www.w3.org/1999/xlink}href")
                                for i in group.iterfind(".//{*}image")],
-                    "style": f"{rect.get('fill')} {rect.get('style')}",
-                    "x": float(rect.get("x")), "y": float(rect.get("y")),
+                    "style": f"{shape.get('fill')} {shape.get('style')}",
+                    "x": float(shape.get("x") or min(left)),
+                    "y": float(shape.get("y") or min(top)),
+                    "width": float(shape.get("width") or max(left) - min(left)),
+                    "height": float(shape.get("height") or max(top) - min(top)),
                 }
             elif group.get("class") == "link":
                 self.links.append({
@@ -313,6 +326,13 @@ class RenderingTest(unittest.TestCase):
                 self.assertEqual(positions, sorted(set(positions)))
                 self.assertEqual([link["ends"] for link in svg.links if link["arrow"]],
                                  [("splitter", "item1")])
+
+    def test_bus_size(self):
+        entities = self.svg("bus_size").entities
+        for alias, width in [("narrow", 200), ("wide", 400)]:
+            self.assertAlmostEqual(entities[alias]["width"], width, delta=25)
+        self.assertGreater(entities["tall"]["height"], entities["short"]["height"] + 100)
+        self.assertLess(entities["message"]["width"], 150, "the bus changes other elements")
 
     def test_route(self):
         links = self.svg("route").links

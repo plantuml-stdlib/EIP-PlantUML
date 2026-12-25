@@ -145,6 +145,8 @@ The following pattern are currently supported:
 | Channel Adapter, application on the right | `ChannelAdapterRight(alias [,label])` | ![Channel Adapter, application on the right](sprites/channel_adapter_right.png) |
 | Messaging Bridge | `MsgBridge(alias [,label])` | ![Messaging Bridge](sprites/bridge.png) |
 | Message Bus | `MsgBus(alias [,label])` | ![Message Bus](sprites/message_bus.png) |
+| Message Bus, resizable | `MsgBusHorizontal(alias [,label [,width]])` | [Example](#message-bus) |
+| Message Bus, resizable | `MsgBusVertical(alias [,label [,lines]])` | [Example](#message-bus) |
 
 ### System Management
 
@@ -223,6 +225,33 @@ Send(document, documents)
 ![Datatype Channel Example](images/datatype_channel_example.png)
 
 You can use every [sprite of this library](sprites/README.md) or your own. PlantUML does not check whether the messages match the type.
+
+### Message Bus
+
+`MsgBusHorizontal` and `MsgBusVertical` draw a message bus in the size you need. Use the horizontal bus with the default layout and give its width in pixels:
+
+```csharp
+skinparam linetype ortho
+
+rectangle "Web Shop" as shop
+rectangle "Billing" as billing
+rectangle "Warehouse" as warehouse
+rectangle "Shipping" as shipping
+MsgBusHorizontal(bus, "Message Bus", 350)
+
+shop <--> bus
+billing <--> bus
+bus <--> warehouse
+bus <--> shipping
+```
+
+![Message Bus Example](images/message_bus_example.png)
+
+Use `MsgBusVertical(bus, "Message Bus", 5)` with `LAYOUT_LEFT_RIGHT()`. The number stands for the empty lines above and below the label.
+
+* `skinparam linetype ortho` gives each system its own straight arrow. It changes all arrows of the diagram.
+* The width needs a recent PlantUML version, it was tested with 1.2022.14 and later.
+* The diagram needs at least one other element, otherwise PlantUML reads it as a sequence diagram.
 
 ### Message History
 
