@@ -53,6 +53,7 @@ skinparam defaultTextAlignment center
   Hide <<datatype channel>> stereotype
   Hide <<invalid message channel>> stereotype
   Hide <<dead letter channel>> stereotype
+  Hide <<channel adapter>>  stereotype
   Hide <<channel adapter left>>  stereotype
   Hide <<channel adapter right>>  stereotype
   Hide <<messaging bridge>> stereotype
@@ -416,6 +417,9 @@ _alias -- _datasource
 /'  EIP Pattern: Channel Adapter 
     Link: https://www.Leftenterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html
 '/
+!define ChannelAdapter(_alias) rectangle "<$channel_adapter>" as _alias <<channel adapter>> 
+!define ChannelAdapter(_alias, _label) rectangle "<$channel_adapter>\r _label" as _alias <<channel adapter>> 
+' Only the adapter, with the application on its left or right side
 !define ChannelAdapterLeft(_alias) rectangle "<$channel_adapter_left>" as _alias <<channel adapter left>> 
 !define ChannelAdapterLeft(_alias, _label) rectangle "<$channel_adapter_left>\r _label" as _alias <<channel adapter left>> 
 !define ChannelAdapterRight(_alias) rectangle "<$channel_adapter_right>" as _alias <<channel adapter right>> 

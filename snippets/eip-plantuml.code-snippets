@@ -300,6 +300,12 @@
     "body": "DeadLetterChannel(${1:deadLetterChannel}, \"${2:Dead Letter Channel}\")",
     "description": "Messaging Channels: Dead Letter Channel"
   },
+  "EIP Channel Adapter": {
+    "scope": "plantuml",
+    "prefix": "eip-channel-adapter",
+    "body": "ChannelAdapter(${1:channelAdapter}, \"${2:Channel Adapter}\")",
+    "description": "Messaging Channels: Channel Adapter"
+  },
   "EIP Channel Adapter Left": {
     "scope": "plantuml",
     "prefix": "eip-channel-adapter-left",

@@ -139,8 +139,9 @@ The following pattern are currently supported:
 | Invalid Message Channel | `InvalidMsgChannel(alias [,label])` | ![Invalid Message Channel](sprites/invalid_message_channel.png) |
 | Dead Letter Channel | `DeadLetterChannel(alias [,label])` | ![Dead Letter Channel](sprites/dead_letter_queue.png) |
 | Guaranteed Delivery | TBD | – |
-| Channel Adapter | `ChannelAdapterLeft(alias [,label])` | ![Channel Adapter](sprites/channel_adapter_left.png) |
-| Channel Adapter | `ChannelAdapterRight(alias [,label])` | ![Channel Adapter](sprites/channel_adapter_right.png) |
+| Channel Adapter | `ChannelAdapter(alias [,label])` | ![Channel Adapter](sprites/channel_adapter.png) |
+| Channel Adapter, application on the left | `ChannelAdapterLeft(alias [,label])` | ![Channel Adapter, application on the left](sprites/channel_adapter_left.png) |
+| Channel Adapter, application on the right | `ChannelAdapterRight(alias [,label])` | ![Channel Adapter, application on the right](sprites/channel_adapter_right.png) |
 | Messaging Bridge | `MsgBridge(alias [,label])` | ![Messaging Bridge](sprites/bridge.png) |
 | Message Bus | `MsgBus(alias [,label])` | ![Message Bus](sprites/message_bus.png) |
 
@@ -331,7 +332,7 @@ The [C4 Model](http://c4model.com/) is a elegant way introduced by Simon Brow fo
 
 ## Icon Credits
 
-The sprites `p2p_channel`, `pubsub_channel`, `datatype_channel`, `message_broker` and `filter` are redrawn and simplified from the pattern icons of [enterpriseintegrationpatterns.com](https://www.enterpriseintegrationpatterns.com/) by Gregor Hohpe and Bobby Woolf, which are available under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+The sprites `p2p_channel`, `pubsub_channel`, `datatype_channel`, `message_broker`, `filter` and `channel_adapter` are redrawn and simplified from the pattern icons of [enterpriseintegrationpatterns.com](https://www.enterpriseintegrationpatterns.com/) by Gregor Hohpe and Bobby Woolf, which are available under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license.
 
 ## Feedback
 

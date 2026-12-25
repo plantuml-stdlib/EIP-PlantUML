@@ -41,13 +41,14 @@ public class DrawSprites {
         g.draw(new Line2D.Double(x1, y1, x2, y2));
     }
 
-    /** A horizontal arrow that points to the right. */
+    /** A horizontal arrow from x1 to x2, in either direction. */
     static void arrow(double x1, double x2, double y) {
-        line(x1, y, x2 - 8, y);
+        double direction = Math.signum(x2 - x1);
+        line(x1, y, x2 - 8 * direction, y);
         Path2D head = new Path2D.Double();
         head.moveTo(x2, y);
-        head.lineTo(x2 - 10, y - 4);
-        head.lineTo(x2 - 10, y + 4);
+        head.lineTo(x2 - 10 * direction, y - 4);
+        head.lineTo(x2 - 10 * direction, y + 4);
         head.closePath();
         g.fill(head);
     }
@@ -88,5 +89,24 @@ public class DrawSprites {
         arrow(71, 104, 18);
         box(53, 18, 36, 28);
         save("filter");
+
+        // Application, adapter and channel, so that it fits any layout direction.
+        start(126, 44);
+        box(17, 22, 30, 34);
+        line(32, 22, 46, 22);
+        Path2D adapter = new Path2D.Double();
+        adapter.moveTo(46, 3);
+        adapter.lineTo(64, 11);
+        adapter.lineTo(64, 33);
+        adapter.lineTo(46, 41);
+        adapter.closePath();
+        g.draw(adapter);
+        arrow(80, 92, 22);
+        arrow(80, 68, 22);
+        g.draw(new Arc2D.Double(95, 12, 10, 20, 90, 180, Arc2D.OPEN));
+        line(100, 12, 118, 12);
+        line(100, 32, 118, 32);
+        g.draw(new Ellipse2D.Double(113, 12, 10, 20));
+        save("channel_adapter");
     }
 }
