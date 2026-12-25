@@ -138,8 +138,8 @@ skinparam defaultTextAlignment center
 /'  EIP Pattern: Pipes-and-Filter
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html
 '/
-!define Filter(_alias) rectangle " " as _alias <<filter>>
-!define Filter(_alias, _label) rectangle "_label" as _alias <<filter>>
+!define Filter(_alias) rectangle "<$filter>" as _alias <<filter>>
+!define Filter(_alias, _label) rectangle "<$filter>\r _label" as _alias <<filter>>
 
 /'  EIP Pattern: Message Router
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html
@@ -232,8 +232,8 @@ _alias -- _rulebase
 /'  EIP Pattern: Message Broker
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html
 '/
-!define MessageBroker(_alias) rectangle " " as _alias <<message broker>>
-!define MessageBroker(_alias, _label) rectangle "_label" as _alias <<message broker>>
+!define MessageBroker(_alias) rectangle "<$message_broker>" as _alias <<message broker>>
+!define MessageBroker(_alias, _label) rectangle "<$message_broker>\r _label" as _alias <<message broker>>
 
 /'  ########################################################
     ################ Message Transformation  ############### 
@@ -381,14 +381,14 @@ _alias -- _datasource
 /'  EIP Pattern: Point-to-Point Channel 
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html
 '/
-!define P2PChannel(_alias) rectangle "<$queue>" as _alias <<point-to-point channel>> 
-!define P2PChannel(_alias, _label) rectangle "<$queue>\r _label" as _alias <<point-to-point channel>> 
+!define P2PChannel(_alias) rectangle "<$p2p_channel>" as _alias <<point-to-point channel>> 
+!define P2PChannel(_alias, _label) rectangle "<$p2p_channel>\r _label" as _alias <<point-to-point channel>> 
 
 /'  EIP Pattern: Publish-Subscribe Channel 
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html
 '/
-!define PubSubChannel(_alias) rectangle "<$queue>" as _alias <<publish-subscribe channel>> 
-!define PubSubChannel(_alias, _label) rectangle "<$queue>\r _label" as _alias <<publish-subscribe channel>> 
+!define PubSubChannel(_alias) rectangle "<$pubsub_channel>" as _alias <<publish-subscribe channel>> 
+!define PubSubChannel(_alias, _label) rectangle "<$pubsub_channel>\r _label" as _alias <<publish-subscribe channel>> 
 
 /'  EIP Pattern: Datatype Channel
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html

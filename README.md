@@ -78,7 +78,7 @@ The following pattern are currently supported:
 | Pattern | Macro | Image |
 | ------- | ----- | ----- |
 | Pipes and Filters | `Pipe(from, to)` | – |
-| Pipes and Filters | `Filter(alias [,label])` | – |
+| Pipes and Filters | `Filter(alias [,label])` | ![Pipes and Filters](sprites/filter.png) |
 | Message Router | `MessageRouter(alias [,label])` | ![Message Router](sprites/message_router.png) |
 | Content-Based Router | `ContentBasedRouter(alias [,label])` | ![Content-Based Router](sprites/content_based_router.png) |
 | Message Filter | `MessageFilter(alias [,label])` | ![Message Filter](sprites/message_filter.png) |
@@ -91,7 +91,7 @@ The following pattern are currently supported:
 | Scatter-Gather | TBD | – |
 | Routing Slip | `RoutingSlip(alias [,label])` | ![Routing Slip](sprites/routing_slip.png) |
 | Process Manager | `ProcessManager(alias [,label])` | ![Process Manager](sprites/process_manager.png) |
-| Message Broker | `MessageBroker(alias [,label])` | – |
+| Message Broker | `MessageBroker(alias [,label])` | ![Message Broker](sprites/message_broker.png) |
 
 ### Message Transformation
 
@@ -132,8 +132,8 @@ The following pattern are currently supported:
 | Pattern | Macro | Image |
 | ------- | ----- | ----- |
 | Messaging Channel | `MsgChannel(alias [,label])` | ![Messaging Channel](sprites/queue.png) |
-| Point-to-Point Channel | `P2PChannel(alias [,label] )` | ![Point-to-Point Channel](sprites/queue.png) |
-| Publish-Subscribe Channel | `PubSubChannel(alias [,label])` | ![Publish-Subscribe Channel](sprites/queue.png) |
+| Point-to-Point Channel | `P2PChannel(alias [,label] )` | ![Point-to-Point Channel](sprites/p2p_channel.png) |
+| Publish-Subscribe Channel | `PubSubChannel(alias [,label])` | ![Publish-Subscribe Channel](sprites/pubsub_channel.png) |
 | Datatype Channel | `DatatypeChannel(alias [,label])` | ![Datatype Channel](sprites/datatype_channel.png) |
 | Invalid Message Channel | `InvalidMsgChannel(alias [,label])` | ![Invalid Message Channel](sprites/invalid_message_channel.png) |
 | Dead Letter Channel | `DeadLetterChannel(alias [,label])` | ![Dead Letter Channel](sprites/dead_letter_queue.png) |
@@ -304,6 +304,10 @@ While documenting large systems with manual tools like Microsoft Visio takes an 
 There fore the EIP patterns is designed to support this bottom up documentation. The EIP patterns also play well with the [C4-PlantUML](https://github.com/RicardoNiepel/C4-PlantUML) extension by Ricardo Niepel when it comes to Level 4 of the C4 model. 
 
 The [C4 Model](http://c4model.com/) is a elegant way introduced by Simon Brow for describing and communicating software architectures up-front. 
+
+## Icon Credits
+
+The sprites `p2p_channel`, `pubsub_channel`, `datatype_channel`, `message_broker` and `filter` are redrawn and simplified from the pattern icons of [enterpriseintegrationpatterns.com](https://www.enterpriseintegrationpatterns.com/) by Gregor Hohpe and Bobby Woolf, which are available under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license.
 
 ## Feedback
 
