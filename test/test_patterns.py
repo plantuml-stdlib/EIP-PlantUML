@@ -96,7 +96,8 @@ PATTERNS = {
     "ChannelPurger": ("channel purger", "channel_purger"),
 }
 NEEDS_TARGET = {"DynamicRouter", "DataEnricher"}  # last argument is a linked element
-NO_LABEL = {"ControlBus"}                         # also never shows its stereotype
+NO_LABEL = {"ControlBus"}
+NO_BOX = {"ControlBus", "MessageStore"}           # only the image, never the stereotype
 HELPERS = {"Send", "Pipe", "LAYOUT_LEFT_RIGHT", "HIDE_STEREOTYPES"}
 LABEL = "Sample42"
 
@@ -131,7 +132,7 @@ def diagrams():
         result[f"hidden_{macro}"] = "\n".join(lines + ["HIDE_STEREOTYPES()"])
         if sprite:
             # Same background as the element, so that the images are comparable.
-            color = " #transparent" if macro == "ControlBus" else ""
+            color = " #transparent" if macro in NO_BOX else ""
             lines.append(f'rectangle "<${sprite}>" as reference{color}')
         result[f"pattern_{macro}"] = "\n".join(lines)
     pair = 'Message(a, "A")\nMsgChannel(b, "B")\n'
@@ -166,6 +167,7 @@ class Svg:
                     "texts": [(t.text or "").strip() for t in group.iterfind(".//{*}text")],
                     "images": [i.get("{http://www.w3.org/1999/xlink}href")
                                for i in group.iterfind(".//{*}image")],
+                    "style": f"{rect.get('fill')} {rect.get('style')}",
                     "x": float(rect.get("x")), "y": float(rect.get("y")),
                 }
             elif group.get("class") == "link":
@@ -227,8 +229,17 @@ class RenderingTest(unittest.TestCase):
 
     def test_stereotype(self):
         def check(macro, alias, entities):
-            expected = [] if macro == "ControlBus" else [f"«{PATTERNS[macro][0]}»"]
+            expected = [] if macro in NO_BOX else [f"«{PATTERNS[macro][0]}»"]
             self.assertEqual(stereotypes(entities[alias]), expected)
+        self.check_each("pattern", check)
+
+    def test_box(self):
+        def check(macro, alias, entities):
+            style = entities[alias]["style"]
+            if macro in NO_BOX:
+                self.assertRegex(style, r"^none .*stroke:none")
+            else:
+                self.assertNotIn("none", style)
         self.check_each("pattern", check)
 
     def test_label(self):

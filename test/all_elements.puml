@@ -21,4 +21,7 @@ Send(pubsub, broker2)
 Send(datatype, filter)
 Pipe(filter, filter2)
 
+MessageStore(store, "Message Store")
+Send(filter2, store)
+
 @enduml
