@@ -116,6 +116,7 @@ def expand(body):
     """The text VS Code inserts for a snippet if all defaults are kept."""
     text = body if isinstance(body, str) else "\n".join(body)
     text = re.sub(r"\$\{\d+:([^}]*)\}", r"\1", text)
+    text = re.sub(r"\$\{\d+\|([^,|]*)[^}]*\}", r"\1", text)  # first choice of a list
     return re.sub(r"(?<!\\)\$\d", "", text).replace("\\$", "$")
 
 
@@ -144,6 +145,9 @@ def diagrams():
              "Send(splitter, item1)\nNextTo(item1, item2)\nNextTo(item2, item3)")
     result["next_to"] = items
     result["next_to_left_right"] = "LAYOUT_LEFT_RIGHT()\n" + items
+    result["datatype_channel_type"] = (
+        'DatatypeChannel(plain, "Plain")\n'
+        f'DatatypeChannel(typed, "{LABEL}", event_message)\nEventMessage(event)')
     result["claim_check"] = (
         "ContentFilter(as_stereotype) <<$claim_check>>\n"
         'ContentFilter(as_label, "<$claim_check>")\n'
@@ -297,6 +301,17 @@ class RenderingTest(unittest.TestCase):
                 self.assertEqual(positions, sorted(set(positions)))
                 self.assertEqual([link["ends"] for link in svg.links if link["arrow"]],
                                  [("splitter", "item1")])
+
+    def test_datatype_channel_type(self):
+        for name in ["datatype_channel_type", "snippet_eip-datatype-channel-typed"]:
+            with self.subTest(diagram=name):
+                entities = self.svg(name).entities
+                typed = entities["typed" if "typed" in entities else "datatypeChannel"]
+                self.assertEqual(len(typed["images"]), 2)
+        entities = self.svg("datatype_channel_type").entities
+        images = entities["plain"]["images"] + entities["event"]["images"]
+        self.assertTrue(entities["typed"]["images"] == images, "wrong sprites")
+        self.assertEqual(labels(entities["typed"]), [LABEL])
 
     def test_claim_check(self):
         entities = self.svg("claim_check").entities

@@ -396,6 +396,8 @@ _alias -- _datasource
 '/
 !define DatatypeChannel(_alias) rectangle "<$datatype_channel>" as _alias <<datatype channel>> 
 !define DatatypeChannel(_alias, _label) rectangle "<$datatype_channel>\r _label" as _alias <<datatype channel>> 
+' _type is the name of a sprite that shows the type of the messages, e.g. event_message
+!define DatatypeChannel(_alias, _label, _type) rectangle "<$datatype_channel>\r<$_type>\r _label" as _alias <<datatype channel>> 
 
 /'  EIP Pattern: Invalid Message Channel 
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/InvalidMessageChannel.html
