@@ -6,10 +6,12 @@ Run some:  python3 test/test_patterns.py -k label
 
 The rendering tests need scripts/plantuml.jar, or a path in PLANTUML_JAR.
 """
+import json
 import os
 import re
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -19,7 +21,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "EIP_Elements.puml"
 DIST = ROOT / "dist" / "EIP-PlantUML.puml"
 SPRITES = ROOT / "sprites"
+SNIPPETS = ROOT / "snippets" / "eip-plantuml.code-snippets"
 JAR = Path(os.environ.get("PLANTUML_JAR", ROOT / "scripts" / "plantuml.jar")).resolve()
+
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.dont_write_bytecode = True
+import generateSnippets  # noqa: E402
 
 # macro: (stereotype, sprite or None)
 PATTERNS = {
@@ -102,6 +109,17 @@ def call(macro, alias, label=None):
     return f"{macro}({', '.join(args)})"
 
 
+def expand(body):
+    """The text VS Code inserts for a snippet if all defaults are kept."""
+    text = body if isinstance(body, str) else "\n".join(body)
+    text = re.sub(r"\$\{\d+:([^}]*)\}", r"\1", text)
+    return re.sub(r"(?<!\\)\$\d", "", text).replace("\\$", "$")
+
+
+def snippets():
+    return json.loads(SNIPPETS.read_text(encoding="utf-8"))
+
+
 def diagrams():
     """Name and body of every diagram the rendering tests look at."""
     result = {}
@@ -123,6 +141,13 @@ def diagrams():
         "ContentFilter(as_stereotype) <<$claim_check>>\n"
         'ContentFilter(as_label, "<$claim_check>")\n'
         f'ContentFilter(as_both, "{LABEL} <$claim_check>")')
+    targets = "".join(f'rectangle "{name}" as {name}\n'
+                      for name in ["from", "to", "rulebase", "datasource"])
+    for name, snippet in snippets().items():
+        if name not in ("EIP Start", "EIP Claim Check"):
+            result[f"snippet_{snippet['prefix']}"] = targets + expand(snippet["body"])
+    result["snippet_eip-claim-check"] = (
+        "ContentFilter(filter) " + expand(snippets()["EIP Claim Check"]["body"]))
     return result
 
 
@@ -253,6 +278,22 @@ class RenderingTest(unittest.TestCase):
                 self.assertEqual(labels(element), texts)
 
 
+    def test_snippets(self):
+        for snippet in snippets().values():
+            match = re.match(r"(\w+)\(\$\{1:(\w+)\}(?:, \"\$\{2:([^}]*)\}\")?", str(snippet["body"]))
+            if not match or match[1] not in PATTERNS:
+                continue
+            macro, alias, label = match.groups()
+            with self.subTest(macro=macro):
+                entities = self.svg(f"snippet_{snippet['prefix']}").entities
+                self.assertIn(alias, entities, "syntax error or missing macro")
+                self.assertEqual(" ".join(labels(entities[alias])), label or "")
+
+    def test_claim_check_snippet(self):
+        element = self.svg("snippet_eip-claim-check").entities["filter"]
+        self.assertEqual(len(element["images"]), 2)
+
+
 class SourceTest(unittest.TestCase):
     """Checks the files themselves. Needs no Java."""
 
@@ -270,6 +311,16 @@ class SourceTest(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         documented = set(re.findall(r"`(\w+)\(", readme))
         self.assertEqual(set(PATTERNS) - documented, set())
+
+    def test_every_macro_has_a_snippet(self):
+        bodies = [str(snippet["body"]) for snippet in snippets().values()]
+        found = {body.split("(")[0] for body in bodies if "(" in body}
+        self.assertEqual(found, set(PATTERNS) | HELPERS)
+
+    def test_snippets_are_up_to_date(self):
+        self.assertEqual(SNIPPETS.read_text(encoding="utf-8"),
+                         generateSnippets.render(self.source),
+                         "run scripts/generateSnippets.py")
 
     def test_dist_is_up_to_date(self):
         def lines(text):

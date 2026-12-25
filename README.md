@@ -38,6 +38,23 @@ Send(msg, channel2)
 ```
 ![Message Example](images/message_example.png)
 
+## Visual Studio Code Snippets
+
+The file [`snippets/eip-plantuml.code-snippets`](snippets/eip-plantuml.code-snippets) adds autocomplete for all EIP macros to Visual Studio Code. Type `eip` in a PlantUML file and pick a pattern, then use the Tab key to move between alias, label and any further arguments. If the list does not open by itself, press `Ctrl+Space`.
+
+| Prefix | Inserts |
+| ------ | ------- |
+| `eip-start` | A new diagram that includes EIP-PlantUML |
+| `eip-splitter`, `eip-msg-channel`, ... | The macro of a pattern, e.g. `Splitter(splitter, "Splitter")` |
+| `eip-send`, `eip-pipe` | A connection between two elements |
+| `eip-claim-check` | The claim check symbol, to be placed behind another pattern |
+| `eip-hide-stereotypes`, `eip-layout-left-right` | The settings for the whole diagram |
+
+To install the snippets:
+
+1. Install a PlantUML extension that provides the `plantuml` language, for example [PlantUML by jebbs](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml).
+2. Copy the file into the `.vscode` folder of your project. To use the snippets in all projects, run *Snippets: Configure Snippets* from the Command Palette, choose *New Global Snippets file* and paste the content.
+
 ## Supported Pattern 
 The following pattern are currently supported:
 

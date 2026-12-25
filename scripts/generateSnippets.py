@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Generate the VS Code snippets from the macros in EIP_Elements.puml.
+
+Run: python3 scripts/generateSnippets.py
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "EIP_Elements.puml"
+SNIPPETS = ROOT / "snippets" / "eip-plantuml.code-snippets"
+DIST_URL = ("https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/"
+            "main/dist/EIP-PlantUML.puml")
+
+SECTION = re.compile(r"^\s*#{3,} +(\w[\w ]*?) +#{3,}")
+MACRO = re.compile(r"^!(?:definelong|define|procedure)\s+(\w+)\(([^)]*)\)")
+
+
+def words(macro):
+    """P2PChannel -> P2P Channel, LAYOUT_LEFT_RIGHT -> Layout Left Right"""
+    if macro.isupper():
+        return macro.replace("_", " ").title()
+    return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z0-9])(?=[A-Z][a-z])", " ", macro)
+
+
+def slug(name):
+    return name.lower().replace(" ", "-")
+
+
+def macros(source):
+    """Yield name, section and longest parameter list of every macro."""
+    found, section = {}, ""
+    for line in source.splitlines():
+        if match := SECTION.match(line):
+            section = match[1].replace("Message Construct", "Message Construction")
+        elif match := MACRO.match(line):
+            params = [p.strip(" _$") for p in match[2].split(",") if p.strip()]
+            if match[1] not in found or len(params) > len(found[match[1]][1]):
+                found[match[1]] = (section, params)
+    for macro, (section, params) in found.items():
+        yield macro, section, params
+
+
+def snippet(prefix, body, description):
+    return {"scope": "plantuml", "prefix": prefix, "body": body, "description": description}
+
+
+def generate(source):
+    result = {"EIP Start": snippet(
+        "eip-start",
+        ["@startuml", f"!include {DIST_URL}", "", "$0", "", "@enduml"],
+        "New diagram that includes EIP-PlantUML")}
+    for macro, section, params in macros(source):
+        name = words(macro)
+        first, *rest = name.split(" ")
+        defaults = {"alias": first.lower() + "".join(rest), "label": name.replace("Msg", "Message")}
+        args = []
+        for number, param in enumerate(params, 1):
+            field = f"${{{number}:{defaults.get(param, param)}}}"
+            args.append(f'"{field}"' if param == "label" else field)
+        is_pattern = "alias" in params
+        result[f"EIP {name}"] = snippet(
+            f"eip-{slug(name)}", f"{macro}({', '.join(args)})",
+            f"{section}: {name}" if is_pattern else f"EIP-PlantUML: {name}")
+    # Not a macro, but a sprite that is added to other patterns.
+    result["EIP Claim Check"] = snippet(
+        "eip-claim-check", r"<<\$claim_check>>",
+        "Message Transformation: Claim Check, goes behind another pattern")
+    return result
+
+
+def render(source):
+    return json.dumps(generate(source), indent=2, ensure_ascii=False) + "\n"
+
+
+if __name__ == "__main__":
+    text = render(SOURCE.read_text(encoding="utf-8"))
+    SNIPPETS.parent.mkdir(exist_ok=True)
+    SNIPPETS.write_text(text, encoding="utf-8")
+    print(f"{len(json.loads(text))} snippets written to {SNIPPETS.relative_to(ROOT)}")
