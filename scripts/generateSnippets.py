@@ -60,7 +60,7 @@ def arguments(name, params):
             args.append(f'"${{{number}:1. First station\\\\n2. Second station}}"')
             continue
         field = f"${{{number}:{defaults.get(param, param)}}}"
-        args.append(f'"{field}"' if param == "label" else field)
+        args.append(f'"{field}"' if param in ("label", "condition") else field)
     return ", ".join(args)
 
 
@@ -71,11 +71,13 @@ def generate(source):
         "New diagram that includes EIP-PlantUML")}
     for macro, section, params in macros(source):
         name = words(macro)
-        if "type" in params:  # optional, so it gets a snippet of its own
-            result[f"EIP {name} Typed"] = snippet(
-                f"eip-{slug(name)}-typed", f"{macro}({arguments(name, params)})",
-                f"{section}: {name} with the type of its messages")
-            params = [param for param in params if param != "type"]
+        if params[-1:] in (["type"], ["condition"]):  # optional, gets a snippet of its own
+            suffix, text = {"type": ("Typed", f"{section}: {name} with the type of its messages"),
+                            "condition": ("Condition", f"EIP-PlantUML: {name} with a condition"),
+                            }[params[-1]]
+            result[f"EIP {name} {suffix}"] = snippet(
+                f"eip-{slug(name)}-{slug(suffix)}", f"{macro}({arguments(name, params)})", text)
+            params = params[:-1]
         is_pattern = "alias" in params
         result[f"EIP {name}"] = snippet(
             f"eip-{slug(name)}", f"{macro}({arguments(name, params)})",
