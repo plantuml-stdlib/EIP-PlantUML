@@ -135,7 +135,7 @@ The following pattern are currently supported:
 | Messaging Channel | `MsgChannel(alias [,label])` | ![Messaging Channel](sprites/queue.png) |
 | Point-to-Point Channel | `P2PChannel(alias [,label] )` | ![Point-to-Point Channel](sprites/p2p_channel.png) |
 | Publish-Subscribe Channel | `PubSubChannel(alias [,label])` | ![Publish-Subscribe Channel](sprites/pubsub_channel.png) |
-| Datatype Channel | `DatatypeChannel(alias [,label])` | ![Datatype Channel](sprites/datatype_channel.png) |
+| Datatype Channel | `DatatypeChannel(alias [,label [,type]])` | ![Datatype Channel](sprites/datatype_channel.png) |
 | Invalid Message Channel | `InvalidMsgChannel(alias [,label])` | ![Invalid Message Channel](sprites/invalid_message_channel.png) |
 | Dead Letter Channel | `DeadLetterChannel(alias [,label])` | ![Dead Letter Channel](sprites/dead_letter_queue.png) |
 | Guaranteed Delivery | TBD | – |
@@ -181,6 +181,24 @@ Send(dynamicrouter, queue2)
 results in the graphic below:
 
 ![Dynamic Message Router Example](images/dynamicrouter_example.png)
+
+### Datatype Channel
+
+A Datatype Channel carries only one type of message. To show which one, add the name of a sprite as third argument, for example `event_message`, `document_message` or `command_message`:
+
+```csharp
+EventMessage(event, "Price changed")
+DatatypeChannel(events, "Events", event_message)
+Send(event, events)
+
+DocumentMessage(document, "Invoice")
+DatatypeChannel(documents, "Documents", document_message)
+Send(document, documents)
+```
+
+![Datatype Channel Example](images/datatype_channel_example.png)
+
+You can use every [sprite of this library](sprites/README.md) or your own. PlantUML does not check whether the messages match the type.
 
 ### Elements Side by Side
 

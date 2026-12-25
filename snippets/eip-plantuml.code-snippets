@@ -282,6 +282,12 @@
     "body": "PubSubChannel(${1:pubSubChannel}, \"${2:Pub Sub Channel}\")",
     "description": "Messaging Channels: Pub Sub Channel"
   },
+  "EIP Datatype Channel Typed": {
+    "scope": "plantuml",
+    "prefix": "eip-datatype-channel-typed",
+    "body": "DatatypeChannel(${1:datatypeChannel}, \"${2:Datatype Channel}\", ${3|event_message,document_message,command_message|})",
+    "description": "Messaging Channels: Datatype Channel with the type of its messages"
+  },
   "EIP Datatype Channel": {
     "scope": "plantuml",
     "prefix": "eip-datatype-channel",

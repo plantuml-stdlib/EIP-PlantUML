@@ -12,6 +12,7 @@ SOURCE = ROOT / "EIP_Elements.puml"
 SNIPPETS = ROOT / "snippets" / "eip-plantuml.code-snippets"
 DIST_URL = ("https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/"
             "main/dist/EIP-PlantUML.puml")
+MESSAGE_TYPES = ["event_message", "document_message", "command_message"]
 
 SECTION = re.compile(r"^\s*#{3,} +(\w[\w ]*?) +#{3,}")
 MACRO = re.compile(r"^!(?:definelong|define|procedure)\s+(\w+)\(([^)]*)\)")
@@ -46,6 +47,20 @@ def snippet(prefix, body, description):
     return {"scope": "plantuml", "prefix": prefix, "body": body, "description": description}
 
 
+def arguments(name, params):
+    """The arguments of a macro call as fields that the Tab key moves between."""
+    first, *rest = name.split(" ")
+    defaults = {"alias": first.lower() + "".join(rest), "label": name.replace("Msg", "Message")}
+    args = []
+    for number, param in enumerate(params, 1):
+        if param == "type":
+            args.append(f"${{{number}|{','.join(MESSAGE_TYPES)}|}}")
+            continue
+        field = f"${{{number}:{defaults.get(param, param)}}}"
+        args.append(f'"{field}"' if param == "label" else field)
+    return ", ".join(args)
+
+
 def generate(source):
     result = {"EIP Start": snippet(
         "eip-start",
@@ -53,15 +68,14 @@ def generate(source):
         "New diagram that includes EIP-PlantUML")}
     for macro, section, params in macros(source):
         name = words(macro)
-        first, *rest = name.split(" ")
-        defaults = {"alias": first.lower() + "".join(rest), "label": name.replace("Msg", "Message")}
-        args = []
-        for number, param in enumerate(params, 1):
-            field = f"${{{number}:{defaults.get(param, param)}}}"
-            args.append(f'"{field}"' if param == "label" else field)
+        if "type" in params:  # optional, so it gets a snippet of its own
+            result[f"EIP {name} Typed"] = snippet(
+                f"eip-{slug(name)}-typed", f"{macro}({arguments(name, params)})",
+                f"{section}: {name} with the type of its messages")
+            params = [param for param in params if param != "type"]
         is_pattern = "alias" in params
         result[f"EIP {name}"] = snippet(
-            f"eip-{slug(name)}", f"{macro}({', '.join(args)})",
+            f"eip-{slug(name)}", f"{macro}({arguments(name, params)})",
             f"{section}: {name}" if is_pattern else f"EIP-PlantUML: {name}")
     # Not a macro, but a sprite that is added to other patterns.
     result["EIP Claim Check"] = snippet(
