@@ -437,6 +437,10 @@ class SourceTest(unittest.TestCase):
         self.assertEqual((EXTENSION / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         changes = (EXTENSION / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertEqual(re.search(r"^## (.+)$", changes, re.M)[1], package["version"])
+        folders = re.findall(r"extensions/([\w.-]+)/dist",
+                             (EXTENSION / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(set(folders),
+                         {f"{package['publisher']}.{package['name']}-{package['version']}"})
         size = struct.unpack(">II", (EXTENSION / package["icon"]).read_bytes()[16:24])
         self.assertGreaterEqual(min(size), 128)
 
