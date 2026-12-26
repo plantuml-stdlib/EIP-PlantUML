@@ -1,0 +1,374 @@
+{
+  "EIP Start": {
+    "prefix": "eip-start",
+    "body": [
+      "@startuml",
+      "!include https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/dist/EIP-PlantUML.puml",
+      "",
+      "$0",
+      "",
+      "@enduml"
+    ],
+    "description": "New diagram that includes EIP-PlantUML"
+  },
+  "EIP Hide Stereotypes": {
+    "prefix": "eip-hide-stereotypes",
+    "body": "HIDE_STEREOTYPES()",
+    "description": "EIP-PlantUML: Hide Stereotypes"
+  },
+  "EIP Layout Left Right": {
+    "prefix": "eip-layout-left-right",
+    "body": "LAYOUT_LEFT_RIGHT()",
+    "description": "EIP-PlantUML: Layout Left Right"
+  },
+  "EIP Message": {
+    "prefix": "eip-message",
+    "body": "Message(${1:message}, \"${2:Message}\")",
+    "description": "Message Construction: Message"
+  },
+  "EIP Command Message": {
+    "prefix": "eip-command-message",
+    "body": "CommandMessage(${1:commandMessage}, \"${2:Command Message}\")",
+    "description": "Message Construction: Command Message"
+  },
+  "EIP Document Message": {
+    "prefix": "eip-document-message",
+    "body": "DocumentMessage(${1:documentMessage}, \"${2:Document Message}\")",
+    "description": "Message Construction: Document Message"
+  },
+  "EIP Event Message": {
+    "prefix": "eip-event-message",
+    "body": "EventMessage(${1:eventMessage}, \"${2:Event Message}\")",
+    "description": "Message Construction: Event Message"
+  },
+  "EIP Request Reply": {
+    "prefix": "eip-request-reply",
+    "body": "RequestReply(${1:requestReply}, \"${2:Request Reply}\")",
+    "description": "Message Construction: Request Reply"
+  },
+  "EIP Return Address": {
+    "prefix": "eip-return-address",
+    "body": "ReturnAddress(${1:returnAddress}, \"${2:Return Address}\")",
+    "description": "Message Construction: Return Address"
+  },
+  "EIP Correlation Identifier": {
+    "prefix": "eip-correlation-identifier",
+    "body": "CorrelationIdentifier(${1:correlationIdentifier}, \"${2:Correlation Identifier}\")",
+    "description": "Message Construction: Correlation Identifier"
+  },
+  "EIP Message Sequence": {
+    "prefix": "eip-message-sequence",
+    "body": "MessageSequence(${1:messageSequence}, \"${2:Message Sequence}\")",
+    "description": "Message Construction: Message Sequence"
+  },
+  "EIP Message Expiration": {
+    "prefix": "eip-message-expiration",
+    "body": "MessageExpiration(${1:messageExpiration}, \"${2:Message Expiration}\")",
+    "description": "Message Construction: Message Expiration"
+  },
+  "EIP Filter": {
+    "prefix": "eip-filter",
+    "body": "Filter(${1:filter}, \"${2:Filter}\")",
+    "description": "Message Routing: Filter"
+  },
+  "EIP Message Router": {
+    "prefix": "eip-message-router",
+    "body": "MessageRouter(${1:messageRouter}, \"${2:Message Router}\")",
+    "description": "Message Routing: Message Router"
+  },
+  "EIP Content Based Router": {
+    "prefix": "eip-content-based-router",
+    "body": "ContentBasedRouter(${1:contentBasedRouter}, \"${2:Content Based Router}\")",
+    "description": "Message Routing: Content Based Router"
+  },
+  "EIP Message Filter": {
+    "prefix": "eip-message-filter",
+    "body": "MessageFilter(${1:messageFilter}, \"${2:Message Filter}\")",
+    "description": "Message Routing: Message Filter"
+  },
+  "EIP Dynamic Router": {
+    "prefix": "eip-dynamic-router",
+    "body": "DynamicRouter(${1:dynamicRouter}, \"${2:Dynamic Router}\", ${3:rulebase})",
+    "description": "Message Routing: Dynamic Router"
+  },
+  "EIP Recipient List": {
+    "prefix": "eip-recipient-list",
+    "body": "RecipientList(${1:recipientList}, \"${2:Recipient List}\")",
+    "description": "Message Routing: Recipient List"
+  },
+  "EIP Splitter": {
+    "prefix": "eip-splitter",
+    "body": "Splitter(${1:splitter}, \"${2:Splitter}\")",
+    "description": "Message Routing: Splitter"
+  },
+  "EIP Aggregator": {
+    "prefix": "eip-aggregator",
+    "body": "Aggregator(${1:aggregator}, \"${2:Aggregator}\")",
+    "description": "Message Routing: Aggregator"
+  },
+  "EIP Resequencer": {
+    "prefix": "eip-resequencer",
+    "body": "Resequencer(${1:resequencer}, \"${2:Resequencer}\")",
+    "description": "Message Routing: Resequencer"
+  },
+  "EIP Composed Message Processor": {
+    "prefix": "eip-composed-message-processor",
+    "body": "ComposedMessageProcessor(${1:composedMessageProcessor}, \"${2:Composed Message Processor}\")",
+    "description": "Message Routing: Composed Message Processor"
+  },
+  "EIP Routing Slip": {
+    "prefix": "eip-routing-slip",
+    "body": "RoutingSlip(${1:routingSlip}, \"${2:Routing Slip}\")",
+    "description": "Message Routing: Routing Slip"
+  },
+  "EIP Process Manager": {
+    "prefix": "eip-process-manager",
+    "body": "ProcessManager(${1:processManager}, \"${2:Process Manager}\")",
+    "description": "Message Routing: Process Manager"
+  },
+  "EIP Message Broker": {
+    "prefix": "eip-message-broker",
+    "body": "MessageBroker(${1:messageBroker}, \"${2:Message Broker}\")",
+    "description": "Message Routing: Message Broker"
+  },
+  "EIP Message Translator": {
+    "prefix": "eip-message-translator",
+    "body": "MessageTranslator(${1:messageTranslator}, \"${2:Message Translator}\")",
+    "description": "Message Transformation: Message Translator"
+  },
+  "EIP Wrapper": {
+    "prefix": "eip-wrapper",
+    "body": "Wrapper(${1:wrapper}, \"${2:Wrapper}\")",
+    "description": "Message Transformation: Wrapper"
+  },
+  "EIP Unwrapper": {
+    "prefix": "eip-unwrapper",
+    "body": "Unwrapper(${1:unwrapper}, \"${2:Unwrapper}\")",
+    "description": "Message Transformation: Unwrapper"
+  },
+  "EIP Data Enricher": {
+    "prefix": "eip-data-enricher",
+    "body": "DataEnricher(${1:dataEnricher}, \"${2:Data Enricher}\", ${3:datasource})",
+    "description": "Message Transformation: Data Enricher"
+  },
+  "EIP Content Filter": {
+    "prefix": "eip-content-filter",
+    "body": "ContentFilter(${1:contentFilter}, \"${2:Content Filter}\")",
+    "description": "Message Transformation: Content Filter"
+  },
+  "EIP Normalizer": {
+    "prefix": "eip-normalizer",
+    "body": "Normalizer(${1:normalizer}, \"${2:Normalizer}\")",
+    "description": "Message Transformation: Normalizer"
+  },
+  "EIP Message Endpoint": {
+    "prefix": "eip-message-endpoint",
+    "body": "MessageEndpoint(${1:messageEndpoint}, \"${2:Message Endpoint}\")",
+    "description": "Messaging Endpoints: Message Endpoint"
+  },
+  "EIP Messaging Gateway": {
+    "prefix": "eip-messaging-gateway",
+    "body": "MessagingGateway(${1:messagingGateway}, \"${2:Messaging Gateway}\")",
+    "description": "Messaging Endpoints: Messaging Gateway"
+  },
+  "EIP Messaging Mapper": {
+    "prefix": "eip-messaging-mapper",
+    "body": "MessagingMapper(${1:messagingMapper}, \"${2:Messaging Mapper}\")",
+    "description": "Messaging Endpoints: Messaging Mapper"
+  },
+  "EIP Transactional Producer": {
+    "prefix": "eip-transactional-producer",
+    "body": "TransactionalProducer(${1:transactionalProducer}, \"${2:Transactional Producer}\")",
+    "description": "Messaging Endpoints: Transactional Producer"
+  },
+  "EIP Transactional Consumer": {
+    "prefix": "eip-transactional-consumer",
+    "body": "TransactionalConsumer(${1:transactionalConsumer}, \"${2:Transactional Consumer}\")",
+    "description": "Messaging Endpoints: Transactional Consumer"
+  },
+  "EIP Polling Consumer": {
+    "prefix": "eip-polling-consumer",
+    "body": "PollingConsumer(${1:pollingConsumer}, \"${2:Polling Consumer}\")",
+    "description": "Messaging Endpoints: Polling Consumer"
+  },
+  "EIP Event Driven Consumer": {
+    "prefix": "eip-event-driven-consumer",
+    "body": "EventDrivenConsumer(${1:eventDrivenConsumer}, \"${2:Event Driven Consumer}\")",
+    "description": "Messaging Endpoints: Event Driven Consumer"
+  },
+  "EIP Competing Consumers": {
+    "prefix": "eip-competing-consumers",
+    "body": "CompetingConsumers(${1:competingConsumers}, \"${2:Competing Consumers}\")",
+    "description": "Messaging Endpoints: Competing Consumers"
+  },
+  "EIP Message Dispatcher": {
+    "prefix": "eip-message-dispatcher",
+    "body": "MessageDispatcher(${1:messageDispatcher}, \"${2:Message Dispatcher}\")",
+    "description": "Messaging Endpoints: Message Dispatcher"
+  },
+  "EIP Selective Consumer": {
+    "prefix": "eip-selective-consumer",
+    "body": "SelectiveConsumer(${1:selectiveConsumer}, \"${2:Selective Consumer}\")",
+    "description": "Messaging Endpoints: Selective Consumer"
+  },
+  "EIP Durable Subscriber": {
+    "prefix": "eip-durable-subscriber",
+    "body": "DurableSubscriber(${1:durableSubscriber}, \"${2:Durable Subscriber}\")",
+    "description": "Messaging Endpoints: Durable Subscriber"
+  },
+  "EIP Non Durable Subscriber": {
+    "prefix": "eip-non-durable-subscriber",
+    "body": "NonDurableSubscriber(${1:nonDurableSubscriber}, \"${2:Non Durable Subscriber}\")",
+    "description": "Messaging Endpoints: Non Durable Subscriber"
+  },
+  "EIP Service Activator": {
+    "prefix": "eip-service-activator",
+    "body": "ServiceActivator(${1:serviceActivator}, \"${2:Service Activator}\")",
+    "description": "Messaging Endpoints: Service Activator"
+  },
+  "EIP Msg Channel": {
+    "prefix": "eip-msg-channel",
+    "body": "MsgChannel(${1:msgChannel}, \"${2:Message Channel}\")",
+    "description": "Messaging Channels: Msg Channel"
+  },
+  "EIP P2P Channel": {
+    "prefix": "eip-p2p-channel",
+    "body": "P2PChannel(${1:p2pChannel}, \"${2:P2P Channel}\")",
+    "description": "Messaging Channels: P2P Channel"
+  },
+  "EIP Pub Sub Channel": {
+    "prefix": "eip-pub-sub-channel",
+    "body": "PubSubChannel(${1:pubSubChannel}, \"${2:Pub Sub Channel}\")",
+    "description": "Messaging Channels: Pub Sub Channel"
+  },
+  "EIP Datatype Channel Typed": {
+    "prefix": "eip-datatype-channel-typed",
+    "body": "DatatypeChannel(${1:datatypeChannel}, \"${2:Datatype Channel}\", ${3|event_message,document_message,command_message|})",
+    "description": "Messaging Channels: Datatype Channel with the type of its messages"
+  },
+  "EIP Datatype Channel": {
+    "prefix": "eip-datatype-channel",
+    "body": "DatatypeChannel(${1:datatypeChannel}, \"${2:Datatype Channel}\")",
+    "description": "Messaging Channels: Datatype Channel"
+  },
+  "EIP Invalid Msg Channel": {
+    "prefix": "eip-invalid-msg-channel",
+    "body": "InvalidMsgChannel(${1:invalidMsgChannel}, \"${2:Invalid Message Channel}\")",
+    "description": "Messaging Channels: Invalid Msg Channel"
+  },
+  "EIP Dead Letter Channel": {
+    "prefix": "eip-dead-letter-channel",
+    "body": "DeadLetterChannel(${1:deadLetterChannel}, \"${2:Dead Letter Channel}\")",
+    "description": "Messaging Channels: Dead Letter Channel"
+  },
+  "EIP Guaranteed Delivery": {
+    "prefix": "eip-guaranteed-delivery",
+    "body": "GuaranteedDelivery(${1:guaranteedDelivery}, \"${2:Guaranteed Delivery}\")",
+    "description": "Messaging Channels: Guaranteed Delivery"
+  },
+  "EIP Channel Adapter": {
+    "prefix": "eip-channel-adapter",
+    "body": "ChannelAdapter(${1:channelAdapter}, \"${2:Channel Adapter}\")",
+    "description": "Messaging Channels: Channel Adapter"
+  },
+  "EIP Channel Adapter Left": {
+    "prefix": "eip-channel-adapter-left",
+    "body": "ChannelAdapterLeft(${1:channelAdapterLeft}, \"${2:Channel Adapter Left}\")",
+    "description": "Messaging Channels: Channel Adapter Left"
+  },
+  "EIP Channel Adapter Right": {
+    "prefix": "eip-channel-adapter-right",
+    "body": "ChannelAdapterRight(${1:channelAdapterRight}, \"${2:Channel Adapter Right}\")",
+    "description": "Messaging Channels: Channel Adapter Right"
+  },
+  "EIP Msg Bridge": {
+    "prefix": "eip-msg-bridge",
+    "body": "MsgBridge(${1:msgBridge}, \"${2:Message Bridge}\")",
+    "description": "Messaging Channels: Msg Bridge"
+  },
+  "EIP Msg Bus": {
+    "prefix": "eip-msg-bus",
+    "body": "MsgBus(${1:msgBus}, \"${2:Message Bus}\")",
+    "description": "Messaging Channels: Msg Bus"
+  },
+  "EIP Msg Bus Horizontal": {
+    "prefix": "eip-msg-bus-horizontal",
+    "body": "MsgBusHorizontal(${1:msgBusHorizontal}, \"${2:Message Bus Horizontal}\", ${3:300})",
+    "description": "Messaging Channels: Msg Bus Horizontal"
+  },
+  "EIP Msg Bus Vertical": {
+    "prefix": "eip-msg-bus-vertical",
+    "body": "MsgBusVertical(${1:msgBusVertical}, \"${2:Message Bus Vertical}\", ${3:5})",
+    "description": "Messaging Channels: Msg Bus Vertical"
+  },
+  "EIP Control Bus": {
+    "prefix": "eip-control-bus",
+    "body": "ControlBus(${1:controlBus})",
+    "description": "Systems Management: Control Bus"
+  },
+  "EIP Detour": {
+    "prefix": "eip-detour",
+    "body": "Detour(${1:detour}, \"${2:Detour}\")",
+    "description": "Systems Management: Detour"
+  },
+  "EIP Wire Tap": {
+    "prefix": "eip-wire-tap",
+    "body": "WireTap(${1:wireTap}, \"${2:Wire Tap}\")",
+    "description": "Systems Management: Wire Tap"
+  },
+  "EIP Message History": {
+    "prefix": "eip-message-history",
+    "body": "MessageHistory(${1:messageHistory}, \"${2:Message History}\", \"${3:1. First station\\\\n2. Second station}\")",
+    "description": "Systems Management: Message History"
+  },
+  "EIP Message Store": {
+    "prefix": "eip-message-store",
+    "body": "MessageStore(${1:messageStore}, \"${2:Message Store}\")",
+    "description": "Systems Management: Message Store"
+  },
+  "EIP Smart Proxy": {
+    "prefix": "eip-smart-proxy",
+    "body": "SmartProxy(${1:smartProxy}, \"${2:Smart Proxy}\")",
+    "description": "Systems Management: Smart Proxy"
+  },
+  "EIP Test Message": {
+    "prefix": "eip-test-message",
+    "body": "TestMessage(${1:testMessage}, \"${2:Test Message}\")",
+    "description": "Systems Management: Test Message"
+  },
+  "EIP Channel Purger": {
+    "prefix": "eip-channel-purger",
+    "body": "ChannelPurger(${1:channelPurger}, \"${2:Channel Purger}\")",
+    "description": "Systems Management: Channel Purger"
+  },
+  "EIP Send": {
+    "prefix": "eip-send",
+    "body": "Send(${1:from}, ${2:to})",
+    "description": "EIP-PlantUML: Send"
+  },
+  "EIP Pipe": {
+    "prefix": "eip-pipe",
+    "body": "Pipe(${1:from}, ${2:to})",
+    "description": "EIP-PlantUML: Pipe"
+  },
+  "EIP Route Condition": {
+    "prefix": "eip-route-condition",
+    "body": "Route(${1:from}, ${2:to}, ${3|event_message,document_message,command_message|}, \"${4:condition}\")",
+    "description": "EIP-PlantUML: Route with a condition"
+  },
+  "EIP Route": {
+    "prefix": "eip-route",
+    "body": "Route(${1:from}, ${2:to}, ${3|event_message,document_message,command_message|})",
+    "description": "EIP-PlantUML: Route"
+  },
+  "EIP Next To": {
+    "prefix": "eip-next-to",
+    "body": "NextTo(${1:first}, ${2:second})",
+    "description": "EIP-PlantUML: Next To"
+  },
+  "EIP Claim Check": {
+    "prefix": "eip-claim-check",
+    "body": "<<\\$claim_check>>",
+    "description": "Message Transformation: Claim Check, goes behind another pattern"
+  }
+}

@@ -100,7 +100,37 @@ public class DrawSprites {
         g.draw(box);
     }
 
+    /** The icon of the VS Code extension: a pipe with a splitting arrow. */
+    static void extensionIcon() throws Exception {
+        image = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+        g = image.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+        g.setColor(new Color(0x1F4E79));
+        g.fill(new RoundRectangle2D.Double(0, 0, 256, 256, 48, 48));
+        g.setColor(Color.WHITE);
+        g.setStroke(new BasicStroke(9, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.draw(new Arc2D.Double(36, 38, 44, 70, 90, 180, Arc2D.OPEN));
+        line(58, 38, 198, 38);
+        line(58, 108, 198, 108);
+        g.draw(new Ellipse2D.Double(176, 38, 44, 70));
+        line(40, 178, 104, 178);
+        line(104, 142, 104, 214);
+        for (int y : new int[] {142, 178, 214}) {
+            line(104, y, 184, y);
+            Path2D head = new Path2D.Double();
+            head.moveTo(216, y);
+            head.lineTo(184, y - 14);
+            head.lineTo(184, y + 14);
+            head.closePath();
+            g.fill(head);
+        }
+        ImageIO.write(image, "png", new File("../vscode/icon.png"));
+    }
+
     public static void main(String[] args) throws Exception {
+        extensionIcon();
+
         startWithPipe(62);
         arrow(30, 96, 51);
         save("p2p_channel");
