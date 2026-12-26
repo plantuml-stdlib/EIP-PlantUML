@@ -114,7 +114,7 @@ skinparam defaultTextAlignment center
 !define ReturnAddress(_alias, _label) rectangle "<$return_address>\r _label" as _alias <<return address>> 
 
 /'  EIP Pattern: Correlation Identifier
-    Link https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html
+    Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html
 '/
 !define CorrelationIdentifier(_alias) rectangle "<$correlation_identifier>" as _alias <<correlation identifier>> 
 !define CorrelationIdentifier(_alias, _label) rectangle "<$correlation_identifier>\r _label" as _alias <<correlation identifier>> 
@@ -126,7 +126,7 @@ skinparam defaultTextAlignment center
 !define MessageSequence(_alias, _label) rectangle "<$message_sequence>\r _label" as _alias <<message sequence>> 
 
 /' EIP Pattern: Message Expiration 
-   Link https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html
+   Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html
 '/
 !define MessageExpiration(_alias) rectangle "<$message_expiration>" as _alias <<message expiration>> 
 !define MessageExpiration(_alias, _label) rectangle "<$message_expiration>\r _label" as _alias <<message expiration>> 
@@ -139,7 +139,7 @@ skinparam defaultTextAlignment center
     ################### Message Routing  ################### 
 '/  ########################################################
 
-/'  EIP Pattern: Pipes-and-Filter
+/'  EIP Pattern: Pipes and Filters
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html
 '/
 !define Filter(_alias) rectangle "<$filter>" as _alias <<filter>>
@@ -151,7 +151,7 @@ skinparam defaultTextAlignment center
 !define MessageRouter(_alias) rectangle "<$message_router>" as _alias <<message router>> 
 !define MessageRouter(_alias, _label) rectangle "<$message_router>\r _label" as _alias <<message router>> 
 
-/'  EIP Pattern: Contend-based Router
+/'  EIP Pattern: Content-Based Router
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html
     Use Route() for the outgoing arrows to show which message goes where
 '/
@@ -208,7 +208,7 @@ _alias -- _rulebase
 !define Resequencer(_alias, _label) rectangle "<$resequencer>\r _label" as _alias <<resequencer>>
 
 
-/'  EIP Pattern: Composed Msg. Processor
+/'  EIP Pattern: Composed Message Processor
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html
 '/
 !define ComposedMessageProcessor(_alias) rectangle "<$composed_message_processor>" as _alias <<composed msg processor>>
@@ -316,7 +316,7 @@ _alias -- _datasource
 !define MessagingMapper(_alias) rectangle "<$messaging_mapper>" as _alias <<messaging mapper>> 
 !define MessagingMapper(_alias, _label) rectangle "<$messaging_mapper>\r _label" as _alias <<messaging mapper>> 
 
-/'  EIP Pattern: Transactional client
+/'  EIP Pattern: Transactional Client
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html
 '/
 !define TransactionalProducer(_alias) rectangle "<$transactional_producer>" as _alias <<transactional producer>> 
@@ -355,7 +355,7 @@ _alias -- _datasource
 !define SelectiveConsumer(_alias) rectangle "<$selective_consumer>" as _alias <<selective consumer>> 
 !define SelectiveConsumer(_alias, _label) rectangle "<$selective_consumer>\r _label" as _alias <<selective consumer>> 
 
-/'  EIP Pattern: Durable Consumer
+/'  EIP Pattern: Durable Subscriber
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html
 '/
 !define DurableSubscriber(_alias) rectangle "<$durable_subscriber>" as _alias <<durable subscriber>> 
@@ -369,7 +369,7 @@ _alias -- _datasource
 '/
 
 /'  EIP Pattern: Service Activator
-    Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/
+    Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html
 '/
 !define ServiceActivator(_alias) rectangle "<$service_activator>" as _alias <<service activator>> 
 !define ServiceActivator(_alias, _label) rectangle "<$service_activator>\r _label" as _alias <<service activator>> 
@@ -423,7 +423,7 @@ _alias -- _datasource
 !define GuaranteedDelivery(_alias, _label) rectangle "<$guaranteed_delivery>\r _label" as _alias <<guaranteed delivery>> 
 
 /'  EIP Pattern: Channel Adapter 
-    Link: https://www.Leftenterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html
+    Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html
 '/
 !define ChannelAdapter(_alias) rectangle "<$channel_adapter>" as _alias <<channel adapter>> 
 !define ChannelAdapter(_alias, _label) rectangle "<$channel_adapter>\r _label" as _alias <<channel adapter>> 
@@ -477,7 +477,7 @@ database "$text" as $alias <<message bus>>
 '/  ########################################################
 
 /'  EIP Pattern: Control Bus
-    Link: h‚ttps://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html
+    Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html
 '/
 Hide <<control bus>> stereotype
 !procedure ControlBus($alias)
@@ -520,7 +520,7 @@ skinparam rectangle {
 !define MessageStore(_alias) rectangle "<$message_store>" as _alias <<message store>> 
 !define MessageStore(_alias, _label) rectangle "<$message_store>\r _label" as _alias <<message store>> 
 
-/'  EIP Patern: Smart Proxy 
+/'  EIP Pattern: Smart Proxy 
     Link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/SmartProxy.html
 '/
 !define SmartProxy(_alias) rectangle "<$smart_proxy>" as _alias <<smart proxy>> 

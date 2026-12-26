@@ -6,3 +6,5 @@ out/*
 *.code-workspace
 .vscode/
 *.vsix
+node_modules/
+vscode/dist/

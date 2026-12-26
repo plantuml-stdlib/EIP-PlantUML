@@ -427,9 +427,20 @@ class SourceTest(unittest.TestCase):
         self.assertEqual((EXTENSION / contribution["path"]).read_text(encoding="utf-8"),
                          generateSnippets.render_extension(self.source),
                          "run scripts/generateSnippets.py")
+        self.assertEqual((EXTENSION / "data" / "catalog.json").read_text(encoding="utf-8"),
+                         generateSnippets.render_catalog(self.source),
+                         "run scripts/generateSnippets.py")
+        for entry in generateSnippets.catalog(self.source):
+            if entry["macro"] in PATTERNS:
+                self.assertTrue(entry["pattern"] and entry.get("link"),
+                                f"{entry['macro']}: pattern name or link missing in its comment")
         self.assertEqual((EXTENSION / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         changes = (EXTENSION / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertEqual(re.search(r"^## (.+)$", changes, re.M)[1], package["version"])
+        folders = re.findall(r"extensions/([\w.-]+)/dist",
+                             (EXTENSION / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(set(folders),
+                         {f"{package['publisher']}.{package['name']}-{package['version']}"})
         size = struct.unpack(">II", (EXTENSION / package["icon"]).read_bytes()[16:24])
         self.assertGreaterEqual(min(size), 128)
 

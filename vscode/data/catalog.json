@@ -1,0 +1,1166 @@
+{
+  "include": "https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/main/dist/EIP-PlantUML.puml",
+  "sprites": [
+    "aggregator",
+    "bridge",
+    "channel_adapter",
+    "channel_adapter_left",
+    "channel_adapter_right",
+    "channel_purger",
+    "claim_check",
+    "command_message",
+    "competing_consumers",
+    "composed_message_processor",
+    "content_based_router",
+    "content_filter",
+    "control_bus",
+    "correlation_identifier",
+    "data_enricher",
+    "datatype_channel",
+    "dead_letter_queue",
+    "detour",
+    "document_message",
+    "durable_subscriber",
+    "dynamic_router",
+    "event_message",
+    "eventdriven_consumer",
+    "filter",
+    "guaranteed_delivery",
+    "invalid_message_channel",
+    "message",
+    "message_broker",
+    "message_bus",
+    "message_dispatcher",
+    "message_endpoint",
+    "message_expiration",
+    "message_filter",
+    "message_router",
+    "message_sequence",
+    "message_store",
+    "message_translator",
+    "messaging_gateway",
+    "messaging_mapper",
+    "nondurable_subscriber",
+    "normalizer",
+    "p2p_channel",
+    "polling_consumer",
+    "process_manager",
+    "pubsub_channel",
+    "queue",
+    "recipient_list",
+    "request_reply",
+    "resequencer",
+    "return_address",
+    "routing_slip",
+    "selective_consumer",
+    "service_activator",
+    "smart_proxy",
+    "splitter",
+    "test_message",
+    "transactional_consumer",
+    "transactional_producer",
+    "unwrapper",
+    "wire_tap",
+    "wrapper"
+  ],
+  "macros": [
+    {
+      "macro": "HIDE_STEREOTYPES",
+      "pattern": "Hide Stereotypes",
+      "category": "Helpers",
+      "variants": [
+        []
+      ],
+      "example": "HIDE_STEREOTYPES()"
+    },
+    {
+      "macro": "LAYOUT_LEFT_RIGHT",
+      "pattern": "Layout Left Right",
+      "category": "Helpers",
+      "variants": [
+        []
+      ],
+      "example": "LAYOUT_LEFT_RIGHT()"
+    },
+    {
+      "macro": "Message",
+      "pattern": "Message",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Message(message, \"Message\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Message.html"
+    },
+    {
+      "macro": "CommandMessage",
+      "pattern": "Command Message",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "CommandMessage(commandMessage, \"Command Message\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CommandMessage.html"
+    },
+    {
+      "macro": "DocumentMessage",
+      "pattern": "Document Message",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "DocumentMessage(documentMessage, \"Document Message\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html"
+    },
+    {
+      "macro": "EventMessage",
+      "pattern": "Event Message",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "EventMessage(eventMessage, \"Event Message\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html"
+    },
+    {
+      "macro": "RequestReply",
+      "pattern": "Request-Reply",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "RequestReply(requestReply, \"Request Reply\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html"
+    },
+    {
+      "macro": "ReturnAddress",
+      "pattern": "Return Address",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ReturnAddress(returnAddress, \"Return Address\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html"
+    },
+    {
+      "macro": "CorrelationIdentifier",
+      "pattern": "Correlation Identifier",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "CorrelationIdentifier(correlationIdentifier, \"Correlation Identifier\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html"
+    },
+    {
+      "macro": "MessageSequence",
+      "pattern": "Message Sequence",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageSequence(messageSequence, \"Message Sequence\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSequence.html"
+    },
+    {
+      "macro": "MessageExpiration",
+      "pattern": "Message Expiration",
+      "category": "Message Construction",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageExpiration(messageExpiration, \"Message Expiration\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html"
+    },
+    {
+      "macro": "Filter",
+      "pattern": "Pipes and Filters",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Filter(filter, \"Filter\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html"
+    },
+    {
+      "macro": "MessageRouter",
+      "pattern": "Message Router",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageRouter(messageRouter, \"Message Router\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html"
+    },
+    {
+      "macro": "ContentBasedRouter",
+      "pattern": "Content-Based Router",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ContentBasedRouter(contentBasedRouter, \"Content Based Router\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html"
+    },
+    {
+      "macro": "MessageFilter",
+      "pattern": "Message Filter",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageFilter(messageFilter, \"Message Filter\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html"
+    },
+    {
+      "macro": "DynamicRouter",
+      "pattern": "Dynamic Router",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias",
+          "rulebase"
+        ],
+        [
+          "alias",
+          "label",
+          "rulebase"
+        ]
+      ],
+      "example": "DynamicRouter(dynamicRouter, \"Dynamic Router\", rulebase)",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html"
+    },
+    {
+      "macro": "RecipientList",
+      "pattern": "Recipient List",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "RecipientList(recipientList, \"Recipient List\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html"
+    },
+    {
+      "macro": "Splitter",
+      "pattern": "Splitter",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Splitter(splitter, \"Splitter\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html"
+    },
+    {
+      "macro": "Aggregator",
+      "pattern": "Aggregator",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Aggregator(aggregator, \"Aggregator\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html"
+    },
+    {
+      "macro": "Resequencer",
+      "pattern": "Resequencer",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Resequencer(resequencer, \"Resequencer\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html"
+    },
+    {
+      "macro": "ComposedMessageProcessor",
+      "pattern": "Composed Message Processor",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ComposedMessageProcessor(composedMessageProcessor, \"Composed Message Processor\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html"
+    },
+    {
+      "macro": "RoutingSlip",
+      "pattern": "Routing Slip",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "RoutingSlip(routingSlip, \"Routing Slip\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/RoutingTable.html"
+    },
+    {
+      "macro": "ProcessManager",
+      "pattern": "Process Manager",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ProcessManager(processManager, \"Process Manager\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html"
+    },
+    {
+      "macro": "MessageBroker",
+      "pattern": "Message Broker",
+      "category": "Message Routing",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageBroker(messageBroker, \"Message Broker\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html"
+    },
+    {
+      "macro": "MessageTranslator",
+      "pattern": "Message Translator",
+      "category": "Message Transformation",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageTranslator(messageTranslator, \"Message Translator\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html"
+    },
+    {
+      "macro": "Wrapper",
+      "pattern": "Envelope Wrapper",
+      "category": "Message Transformation",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Wrapper(wrapper, \"Wrapper\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/EnvelopeWrapper.html"
+    },
+    {
+      "macro": "Unwrapper",
+      "pattern": "Envelope Wrapper",
+      "category": "Message Transformation",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Unwrapper(unwrapper, \"Unwrapper\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/EnvelopeWrapper.html"
+    },
+    {
+      "macro": "DataEnricher",
+      "pattern": "Data Enricher",
+      "category": "Message Transformation",
+      "variants": [
+        [
+          "alias",
+          "datasource"
+        ],
+        [
+          "alias",
+          "label",
+          "datasource"
+        ]
+      ],
+      "example": "DataEnricher(dataEnricher, \"Data Enricher\", datasource)",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html"
+    },
+    {
+      "macro": "ContentFilter",
+      "pattern": "Content Filter",
+      "category": "Message Transformation",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ContentFilter(contentFilter, \"Content Filter\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html"
+    },
+    {
+      "macro": "Normalizer",
+      "pattern": "Normalizer",
+      "category": "Message Transformation",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Normalizer(normalizer, \"Normalizer\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html"
+    },
+    {
+      "macro": "MessageEndpoint",
+      "pattern": "Message Endpoint",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageEndpoint(messageEndpoint, \"Message Endpoint\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageEndpoint.html"
+    },
+    {
+      "macro": "MessagingGateway",
+      "pattern": "Messaging Gateway",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessagingGateway(messagingGateway, \"Messaging Gateway\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html"
+    },
+    {
+      "macro": "MessagingMapper",
+      "pattern": "Messaging Mapper",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessagingMapper(messagingMapper, \"Messaging Mapper\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingMapper.html"
+    },
+    {
+      "macro": "TransactionalProducer",
+      "pattern": "Transactional Client",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "TransactionalProducer(transactionalProducer, \"Transactional Producer\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html"
+    },
+    {
+      "macro": "TransactionalConsumer",
+      "pattern": "Transactional Client",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "TransactionalConsumer(transactionalConsumer, \"Transactional Consumer\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html"
+    },
+    {
+      "macro": "PollingConsumer",
+      "pattern": "Polling Consumer",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "PollingConsumer(pollingConsumer, \"Polling Consumer\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.html"
+    },
+    {
+      "macro": "EventDrivenConsumer",
+      "pattern": "Event-Driven Consumer",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "EventDrivenConsumer(eventDrivenConsumer, \"Event Driven Consumer\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventDrivenConsumer.html"
+    },
+    {
+      "macro": "CompetingConsumers",
+      "pattern": "Competing Consumers",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "CompetingConsumers(competingConsumers, \"Competing Consumers\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html"
+    },
+    {
+      "macro": "MessageDispatcher",
+      "pattern": "Message Dispatcher",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageDispatcher(messageDispatcher, \"Message Dispatcher\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html"
+    },
+    {
+      "macro": "SelectiveConsumer",
+      "pattern": "Selective Consumer",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "SelectiveConsumer(selectiveConsumer, \"Selective Consumer\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSelector.html"
+    },
+    {
+      "macro": "DurableSubscriber",
+      "pattern": "Durable Subscriber",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "DurableSubscriber(durableSubscriber, \"Durable Subscriber\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html"
+    },
+    {
+      "macro": "NonDurableSubscriber",
+      "pattern": "Durable Subscriber",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "NonDurableSubscriber(nonDurableSubscriber, \"Non Durable Subscriber\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html"
+    },
+    {
+      "macro": "ServiceActivator",
+      "pattern": "Service Activator",
+      "category": "Messaging Endpoints",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ServiceActivator(serviceActivator, \"Service Activator\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html"
+    },
+    {
+      "macro": "MsgChannel",
+      "pattern": "Message Channel",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MsgChannel(msgChannel, \"Message Channel\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html"
+    },
+    {
+      "macro": "P2PChannel",
+      "pattern": "Point-to-Point Channel",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "P2PChannel(p2pChannel, \"P2P Channel\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html"
+    },
+    {
+      "macro": "PubSubChannel",
+      "pattern": "Publish-Subscribe Channel",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "PubSubChannel(pubSubChannel, \"Pub Sub Channel\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html"
+    },
+    {
+      "macro": "DatatypeChannel",
+      "pattern": "Datatype Channel",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ],
+        [
+          "alias",
+          "label",
+          "type"
+        ]
+      ],
+      "example": "DatatypeChannel(datatypeChannel, \"Datatype Channel\", event_message)",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html"
+    },
+    {
+      "macro": "InvalidMsgChannel",
+      "pattern": "Invalid Message Channel",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "InvalidMsgChannel(invalidMsgChannel, \"Invalid Message Channel\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/InvalidMessageChannel.html"
+    },
+    {
+      "macro": "DeadLetterChannel",
+      "pattern": "Dead Letter Channel",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "DeadLetterChannel(deadLetterChannel, \"Dead Letter Channel\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html"
+    },
+    {
+      "macro": "GuaranteedDelivery",
+      "pattern": "Guaranteed Delivery",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "GuaranteedDelivery(guaranteedDelivery, \"Guaranteed Delivery\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html"
+    },
+    {
+      "macro": "ChannelAdapter",
+      "pattern": "Channel Adapter",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ChannelAdapter(channelAdapter, \"Channel Adapter\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html"
+    },
+    {
+      "macro": "ChannelAdapterLeft",
+      "pattern": "Channel Adapter",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ChannelAdapterLeft(channelAdapterLeft, \"Channel Adapter Left\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html"
+    },
+    {
+      "macro": "ChannelAdapterRight",
+      "pattern": "Channel Adapter",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ChannelAdapterRight(channelAdapterRight, \"Channel Adapter Right\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html"
+    },
+    {
+      "macro": "MsgBridge",
+      "pattern": "Messaging Bridge",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MsgBridge(msgBridge, \"Message Bridge\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html"
+    },
+    {
+      "macro": "MsgBus",
+      "pattern": "Message Bus",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MsgBus(msgBus, \"Message Bus\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBus.html"
+    },
+    {
+      "macro": "MsgBusHorizontal",
+      "pattern": "Message Bus",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ],
+        [
+          "alias",
+          "label",
+          "width"
+        ]
+      ],
+      "example": "MsgBusHorizontal(msgBusHorizontal, \"Message Bus Horizontal\", 300)",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBus.html"
+    },
+    {
+      "macro": "MsgBusVertical",
+      "pattern": "Message Bus",
+      "category": "Messaging Channels",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ],
+        [
+          "alias",
+          "label",
+          "lines"
+        ]
+      ],
+      "example": "MsgBusVertical(msgBusVertical, \"Message Bus Vertical\", 5)",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBus.html"
+    },
+    {
+      "macro": "ControlBus",
+      "pattern": "Control Bus",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias"
+        ]
+      ],
+      "example": "ControlBus(controlBus)",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html"
+    },
+    {
+      "macro": "Detour",
+      "pattern": "Detour",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "Detour(detour, \"Detour\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Detour.html"
+    },
+    {
+      "macro": "WireTap",
+      "pattern": "Wire Tap",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "WireTap(wireTap, \"Wire Tap\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html"
+    },
+    {
+      "macro": "MessageHistory",
+      "pattern": "Message History",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias",
+          "history"
+        ],
+        [
+          "alias",
+          "label",
+          "history"
+        ]
+      ],
+      "example": "MessageHistory(messageHistory, \"Message History\", \"1. First station\\n2. Second station\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageHistory.html"
+    },
+    {
+      "macro": "MessageStore",
+      "pattern": "Message Store",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "MessageStore(messageStore, \"Message Store\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html"
+    },
+    {
+      "macro": "SmartProxy",
+      "pattern": "Smart Proxy",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "SmartProxy(smartProxy, \"Smart Proxy\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/SmartProxy.html"
+    },
+    {
+      "macro": "TestMessage",
+      "pattern": "Test Message",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "TestMessage(testMessage, \"Test Message\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/TestMessage.html"
+    },
+    {
+      "macro": "ChannelPurger",
+      "pattern": "Channel Purger",
+      "category": "Systems Management",
+      "variants": [
+        [
+          "alias"
+        ],
+        [
+          "alias",
+          "label"
+        ]
+      ],
+      "example": "ChannelPurger(channelPurger, \"Channel Purger\")",
+      "link": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelPurger.html"
+    },
+    {
+      "macro": "Send",
+      "pattern": "Send",
+      "category": "Helpers",
+      "variants": [
+        [
+          "from",
+          "to"
+        ]
+      ],
+      "example": "Send(from, to)"
+    },
+    {
+      "macro": "Pipe",
+      "pattern": "Pipe",
+      "category": "Helpers",
+      "variants": [
+        [
+          "from",
+          "to"
+        ]
+      ],
+      "example": "Pipe(from, to)"
+    },
+    {
+      "macro": "Route",
+      "pattern": "Route",
+      "category": "Helpers",
+      "variants": [
+        [
+          "from",
+          "to",
+          "type"
+        ],
+        [
+          "from",
+          "to",
+          "type",
+          "condition"
+        ]
+      ],
+      "example": "Route(from, to, event_message, \"condition\")"
+    },
+    {
+      "macro": "NextTo",
+      "pattern": "Next To",
+      "category": "Helpers",
+      "variants": [
+        [
+          "first",
+          "second"
+        ]
+      ],
+      "example": "NextTo(first, second)"
+    }
+  ]
+}
