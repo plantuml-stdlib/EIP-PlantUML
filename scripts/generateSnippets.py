@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "EIP_Elements.puml"
 SNIPPETS = ROOT / "snippets" / "eip-plantuml.code-snippets"
+EXTENSION = ROOT / "vscode" / "snippets" / "eip-plantuml.json"
 DIST_URL = ("https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/"
             "main/dist/EIP-PlantUML.puml")
 MESSAGE_TYPES = ["event_message", "document_message", "command_message"]
@@ -94,8 +95,19 @@ def render(source):
     return json.dumps(generate(source), indent=2, ensure_ascii=False) + "\n"
 
 
+def render_extension(source):
+    """The same snippets for the extension, where package.json names the language."""
+    result = generate(source)
+    for item in result.values():
+        del item["scope"]
+    return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+
+
 if __name__ == "__main__":
-    text = render(SOURCE.read_text(encoding="utf-8"))
-    SNIPPETS.parent.mkdir(exist_ok=True)
-    SNIPPETS.write_text(text, encoding="utf-8")
-    print(f"{len(json.loads(text))} snippets written to {SNIPPETS.relative_to(ROOT)}")
+    source = SOURCE.read_text(encoding="utf-8")
+    text = render(source)
+    for path, content in [(SNIPPETS, text), (EXTENSION, render_extension(source))]:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    print(f"{len(json.loads(text))} snippets written to {SNIPPETS.relative_to(ROOT)} "
+          f"and {EXTENSION.relative_to(ROOT)}")

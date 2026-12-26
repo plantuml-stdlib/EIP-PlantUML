@@ -22,6 +22,7 @@ SOURCE = ROOT / "EIP_Elements.puml"
 DIST = ROOT / "dist" / "EIP-PlantUML.puml"
 SPRITES = ROOT / "sprites"
 SNIPPETS = ROOT / "snippets" / "eip-plantuml.code-snippets"
+EXTENSION = ROOT / "vscode"
 JAR = Path(os.environ.get("PLANTUML_JAR", ROOT / "scripts" / "plantuml.jar")).resolve()
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -419,6 +420,18 @@ class SourceTest(unittest.TestCase):
         self.assertEqual(SNIPPETS.read_text(encoding="utf-8"),
                          generateSnippets.render(self.source),
                          "run scripts/generateSnippets.py")
+
+    def test_extension(self):
+        package = json.loads((EXTENSION / "package.json").read_text(encoding="utf-8"))
+        contribution, = package["contributes"]["snippets"]
+        self.assertEqual((EXTENSION / contribution["path"]).read_text(encoding="utf-8"),
+                         generateSnippets.render_extension(self.source),
+                         "run scripts/generateSnippets.py")
+        self.assertEqual((EXTENSION / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+        changes = (EXTENSION / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertEqual(re.search(r"^## (.+)$", changes, re.M)[1], package["version"])
+        size = struct.unpack(">II", (EXTENSION / package["icon"]).read_bytes()[16:24])
+        self.assertGreaterEqual(min(size), 128)
 
     def test_dist_is_up_to_date(self):
         self.assertEqual(self.dist, mergePuml.render(), "run scripts/mergePuml.py")

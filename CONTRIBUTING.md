@@ -35,6 +35,15 @@ If pattern with sprites are added or existing spirtes are changed, please make s
 
 
 
+## Visual Studio Code extension
+
+The folder ``vscode`` contains the extension with the snippets. ``generateSnippets.py`` updates its snippets, do not edit them by hand. For a new version:
+
+* raise the version in ``vscode/package.json`` and describe the changes in ``vscode/CHANGELOG.md``
+* build the package with ``cd vscode && npx @vscode/vsce package --no-dependencies`` (needs Node.js)
+* install the ``.vsix`` file in Visual Studio Code with *Extensions: Install from VSIX...* and try it
+* upload it on the [Marketplace management page](https://marketplace.visualstudio.com/manage)
+
 ## Committing
 
 Please write clear commit messages and avoid generic messages. For complex changes please add extended commit messages as below. 

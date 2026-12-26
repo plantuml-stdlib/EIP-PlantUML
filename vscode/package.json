@@ -1,0 +1,31 @@
+{
+  "name": "eip-plantuml-snippets",
+  "displayName": "EIP PlantUML Snippets",
+  "description": "Snippets for drawing Enterprise Integration Patterns with PlantUML",
+  "version": "1.1.0",
+  "publisher": "aheil",
+  "license": "MIT",
+  "icon": "icon.png",
+  "categories": ["Snippets"],
+  "keywords": ["plantuml", "eip", "enterprise integration patterns", "messaging", "diagram", "snippets"],
+  "homepage": "https://github.com/plantuml-stdlib/EIP-PlantUML",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/plantuml-stdlib/EIP-PlantUML.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/plantuml-stdlib/EIP-PlantUML/issues"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "plantuml",
+        "path": "./snippets/eip-plantuml.json"
+      }
+    ]
+  }
+}
