@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the VS Code snippets from the macros in EIP_Elements.puml.
+"""Generate the VS Code snippets and the catalog of the MCP server from the macros
+in EIP_Elements.puml.
 
 Run: python3 scripts/generateSnippets.py
 """
@@ -11,11 +12,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "EIP_Elements.puml"
 SNIPPETS = ROOT / "snippets" / "eip-plantuml.code-snippets"
 EXTENSION = ROOT / "vscode" / "snippets" / "eip-plantuml.json"
+CATALOG = ROOT / "vscode" / "data" / "catalog.json"
 DIST_URL = ("https://raw.githubusercontent.com/plantuml-stdlib/EIP-PlantUML/"
             "main/dist/EIP-PlantUML.puml")
 MESSAGE_TYPES = ["event_message", "document_message", "command_message"]
 
 SECTION = re.compile(r"^\s*#{3,} +(\w[\w ]*?) +#{3,}")
+PATTERN = re.compile(r"^/'\s*EIP Pattern: (.*?)\s*$")
+LINK = re.compile(r"(/patterns/messaging/\w+\.html)")
 MACRO = re.compile(r"^!(?:definelong|define|procedure)\s+(\w+)\(([^)]*)\)")
 
 
@@ -103,11 +107,57 @@ def render_extension(source):
     return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
 
+def plain(body):
+    """A snippet body as it looks after it was inserted."""
+    body = re.sub(r"\$\{\d+\|([^,|]*)[^}]*\}", r"\1", body)
+    return re.sub(r"\$\{\d+:([^}]*)\}", r"\1", body).replace("\\\\", "\\")
+
+
+def catalog(source):
+    """All macros with their variants, for the MCP server of the extension."""
+    origins, variants, pattern, link = {}, {}, None, None
+    for line in source.splitlines():
+        if line.startswith("/'"):
+            pattern = link = None
+        if match := PATTERN.match(line):
+            pattern = match[1]
+        elif match := LINK.search(line):
+            link = "https://www.enterpriseintegrationpatterns.com" + match[1]
+        elif match := MACRO.match(line):
+            params = [p.strip(" _$") for p in match[2].split(",") if p.strip()]
+            origins[match[1]] = (pattern, link)
+            # A procedure has one definition, its optional parameters have a default.
+            required = [p for p in params if "=" not in p]
+            for count in range(len(required), len(params) + 1):
+                variants.setdefault(match[1], []).append(
+                    [p.split("=")[0] for p in params[:count]])
+    result = []
+    for macro, section, params in macros(source):
+        is_pattern = "alias" in params
+        pattern, link = origins[macro] if is_pattern else (words(macro), None)
+        entry = {"macro": macro, "pattern": pattern,
+                 "category": section if is_pattern else "Helpers",
+                 "variants": variants[macro],
+                 "example": plain(f"{macro}({arguments(words(macro), params)})")}
+        if link:
+            entry["link"] = link
+        result.append(entry)
+    return result
+
+
+def render_catalog(source):
+    sprites = sorted(path.stem for path in (ROOT / "sprites").glob("*.puml"))
+    return json.dumps({"include": DIST_URL, "sprites": sprites, "macros": catalog(source)},
+                      indent=2, ensure_ascii=False) + "\n"
+
+
 if __name__ == "__main__":
     source = SOURCE.read_text(encoding="utf-8")
     text = render(source)
-    for path, content in [(SNIPPETS, text), (EXTENSION, render_extension(source))]:
+    for path, content in [(SNIPPETS, text), (EXTENSION, render_extension(source)),
+                          (CATALOG, render_catalog(source))]:
         path.parent.mkdir(exist_ok=True)
         path.write_text(content, encoding="utf-8")
     print(f"{len(json.loads(text))} snippets written to {SNIPPETS.relative_to(ROOT)} "
-          f"and {EXTENSION.relative_to(ROOT)}")
+          f"and {EXTENSION.relative_to(ROOT)}, "
+          f"{len(catalog(source))} macros to {CATALOG.relative_to(ROOT)}")

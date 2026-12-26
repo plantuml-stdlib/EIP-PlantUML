@@ -26,6 +26,18 @@ You need an extension that adds PlantUML support to Visual Studio Code, for exam
 
 The inserted diagram loads EIP-PlantUML from GitHub, so rendering it needs an internet connection.
 
+## Diagrams with the chat
+
+The extension brings an MCP server, so an agent in the chat can use the patterns without guessing the macros. Ask for example: *Draw an order process with a splitter, a router and two queues with EIP-PlantUML.* The server appears as *EIP PlantUML* under the tools of the chat, where you can switch it off.
+
+| Tool | Does |
+| ---- | ---- |
+| `list_patterns` | Lists all patterns, or those that match a search |
+| `get_pattern` | Shows the macro of a pattern with an example |
+| `check_diagram` | Finds unknown macros, wrong arguments and undeclared elements |
+
+The server runs on your computer. It does not read files and makes no network requests, it only sees what the chat passes to it.
+
 ## More
 
 - [All patterns with their images](https://github.com/plantuml-stdlib/EIP-PlantUML#supported-pattern)

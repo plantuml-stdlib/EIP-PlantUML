@@ -1,2 +1,8 @@
 .vscodeignore
 *.vsix
+build.mjs
+data/**
+node_modules/**
+package-lock.json
+src/**
+test/**

@@ -37,10 +37,11 @@ If pattern with sprites are added or existing spirtes are changed, please make s
 
 ## Visual Studio Code extension
 
-The folder ``vscode`` contains the extension with the snippets. ``generateSnippets.py`` updates its snippets, do not edit them by hand. For a new version:
+The folder ``vscode`` contains the extension with the snippets and an MCP server for the chat. ``generateSnippets.py`` updates its snippets and the catalog of macros in ``vscode/data``, do not edit them by hand. For a new version:
 
+* install the build tools with ``cd vscode && npm ci`` and test the server with ``npm test`` (needs Node.js 22 or newer)
 * raise the version in ``vscode/package.json`` and describe the changes in ``vscode/CHANGELOG.md``
-* build the package with ``cd vscode && npx @vscode/vsce package --no-dependencies`` (needs Node.js)
+* build the package with ``cd vscode && npx @vscode/vsce package --no-dependencies``
 * install the ``.vsix`` file in Visual Studio Code with *Extensions: Install from VSIX...* and try it
 * upload it on the [Marketplace management page](https://marketplace.visualstudio.com/manage)
 
